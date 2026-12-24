@@ -15,8 +15,12 @@ const surumler = [
     tarih: "15 November 2026",
     tarihISO: "2026-11-15",
     ozet:
-      "Poligon gained a CTF competition and a defender view, and the release adds the Command Explainer, an ethics guard, ISO signature verification and the optional Carot Sleek desktop theme. With the refreshed ISO, CarotOS can be installed from the live desktop with a graphical installer, and the Recovery app was added. The Welcome Wizard grew to 31 pages, the Store to 220 applications and GSD to 197 terms; the boot screen was redone and every application went through a security review.",
+      "Poligon gained a CTF competition and a defender view, and the release adds the Command Explainer, an ethics guard, ISO signature verification and the optional Carot Sleek desktop theme. With the refreshed ISO, CarotOS can be installed from the live desktop with a graphical installer, and the Recovery app was added. The Welcome Wizard grew to 32 pages, the Store to 220 applications and GSD to 197 terms; the boot screen was redone and every application went through a security review.",
     degisiklikler: [
+      { tur: "eklendi", metin: "24 December update: desktop widgets (system, network, security, clock and more; Store › Widgets)" },
+      { tur: "duzeltildi", metin: "24 December: Recovery no longer restores a point without a user account that was taken while the ISO was built (restoring it deleted your account); the new ISO has none. If you installed from the earlier ISO, delete any point older than your installation instead of restoring it" },
+      { tur: "duzeltildi", metin: "24 December: the Store's Update button also installs updates that need new packages, such as the kernel; the hydra, john and ufw training tasks can be solved with their hints" },
+      { tur: "degisti", metin: "24 December: on the new ISO the CarotOS apps are installed as packages and update through apt" },
       { tur: "eklendi", metin: "CarotOS Sleek Theme: set the top panel colour and opacity of Carot Sleek and the look and apps of the side panel; light mode turns on by itself on old hardware" },
       { tur: "eklendi", metin: "Store and Package Installer: an “Open” button for installed apps; the Store shows the installed version and size and sorts the list" },
       { tur: "degisti", metin: "Theme: a light or dark choice now applies to the whole desktop, including panels, panel menus and window frames; the panel colour can be changed in the Xfce panel settings and it stays" },

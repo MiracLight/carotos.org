@@ -17,8 +17,12 @@ const surumler = [
     tarih: "15 Kasım 2026",
     tarihISO: "2026-11-15",
     ozet:
-      "Poligon'a CTF yarışması ve savunmacı görünümü, Komut Açıklayıcı, etik koruma, ISO imza doğrulama ve isteğe bağlı Carot Sleek masaüstü teması geldi. Güncellenen ISO ile CarotOS canlı masaüstünden grafik kurucuyla kurulabiliyor ve Kurtarma uygulaması eklendi. Karşılama 31 sayfaya, Mağaza 220 uygulamaya, GSD 197 terime çıktı; açılış ekranı yenilendi ve tüm uygulamalar güvenlik açısından gözden geçirildi.",
+      "Poligon'a CTF yarışması ve savunmacı görünümü, Komut Açıklayıcı, etik koruma, ISO imza doğrulama ve isteğe bağlı Carot Sleek masaüstü teması geldi. Güncellenen ISO ile CarotOS canlı masaüstünden grafik kurucuyla kurulabiliyor ve Kurtarma uygulaması eklendi. Karşılama 32 sayfaya, Mağaza 220 uygulamaya, GSD 197 terime çıktı; açılış ekranı yenilendi ve tüm uygulamalar güvenlik açısından gözden geçirildi.",
     degisiklikler: [
+      { tur: "eklendi", metin: "24 Aralık güncellemesi: masaüstü widget'ları (sistem, ağ, güvenlik, saat ve daha fazlası; Mağaza › Widget'lar)" },
+      { tur: "duzeltildi", metin: "24 Aralık: Kurtarma, ISO hazırlanırken alınmış kullanıcısız bir noktayı artık geri yüklemez (geri yüklemek hesabı siliyordu); yeni ISO'da böyle bir nokta yok. Eski ISO ile kuranlar Kurtarma'da kurulum tarihinden eski bir noktayı geri yüklemesin, silsin" },
+      { tur: "duzeltildi", metin: "24 Aralık: Mağaza'nın Güncelle düğmesi çekirdek gibi yeni paket isteyen güncellemeleri de kurar; Poligon'un hydra, john ve ufw görevleri ipucuyla çözülebilir" },
+      { tur: "degisti", metin: "24 Aralık: yeni ISO'da CarotOS uygulamaları paket olarak kurulu gelir ve apt ile güncellenir" },
       { tur: "eklendi", metin: "CarotOS Sleek Theme: Carot Sleek'in üst panel rengi ve saydamlığı, yan panelin görünümü ve uygulamaları ayarlanır; eski donanımda kendiliğinden hafif kip" },
       { tur: "eklendi", metin: "Mağaza ve Paket Kurucu: kurulu uygulama için “Aç” düğmesi; Mağaza kurulu sürümü ve boyutu gösterir, listeyi sıralar" },
       { tur: "degisti", metin: "Tema: açık ya da koyu seçim paneller, panel menüleri ve pencere çerçeveleri dahil bütün masaüstüne uygulanır; panel rengi Xfce panel ayarlarından değişir ve kalır" },

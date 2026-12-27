@@ -9,6 +9,8 @@ export const AUL = {
   /** Kartta baştan sona denenmemiş imaj: her yerde "deneme sürümü" yazar. Denenince false yap. */
   deneme: false,
   etiket: "1.1",
+  /** Karşılaştırma tablosundaki masaüstü CarotOS sürümü */
+  carotos: "1.4",
   /** Yayın tarihi, YYYY-AA-GG */
   tarih: "2026-12-27",
   dosya: "carotos-aul-1.1-orangepi5.img.xz",

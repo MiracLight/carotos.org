@@ -14,7 +14,7 @@ const en: AulMetin = {
   kaynak: "Source code",
   cizim: "Drawing of an Orange Pi 5 board with the CarotOS turtle in place of the processor",
   sayilar: [
-    { sayi: "≈ 400 MB", etiket: "memory use when idle (Light Mode)" },
+    { sayi: "~400 MB", etiket: "memory use when idle (Light Mode)" },
     { sayi: "8 GB", etiket: "memory of the board we tested" },
     { sayi: "5", etiket: "security tools installed, more in the Store" },
     { sayi: "GPL-3.0", etiket: "open source" },
@@ -63,14 +63,13 @@ const en: AulMetin = {
     satirlar: [
       ["Device", "64-bit PC (amd64)", "Orange Pi 5 (arm64)"],
       ["Desktop", "XFCE", "IceWM"],
-      ["Idle memory", "≈ 550 MB", "≈ 400 MB"],
+      ["Idle memory", "~550 MB", "~400 MB"],
       ["Installed tools", "Ten security tools", "nmap, tcpdump, ufw, nikto, ClamAV; install the rest from the Store"],
     ],
-    surum: "Release",
+    surum: "Version",
     donanim: "What works on the Orange Pi 5?",
     gruplar: [
-      { tur: "tamam", ad: "Verified on the board", ogeler: ["HDMI video", "Ethernet (1 Gb/s)", "USB 2.0 and USB 3.0", "Side USB port"] },
-      { tur: "bekliyor", ad: "Not verified yet", ogeler: ["USB Wi-Fi adapters", "Bluetooth", "Audio", "Booting from microSD"] },
+      { tur: "tamam", ad: "Verified on the board", ogeler: ["HDMI video", "Ethernet (1 Gb/s)", "USB 2.0 and USB 3.0", "Side USB port", "USB Wi-Fi adapters", "Bluetooth", "Audio", "Booting from microSD"] },
       { tur: "yok", ad: "Not supported", ogeler: ["Orange Pi 5B, 5 Plus and 5 Pro", "Other ARM boards"] },
     ],
   },
@@ -78,13 +77,13 @@ const en: AulMetin = {
     ust: "Download",
     baslik: "CarotOS AUL",
     giris: "We won't release the image until it has been tested from start to finish on a real board. The download link and setup steps will appear here.",
-    girisYayinda: "Write the image to a USB drive or SSD. Compare the SHA-256 value after downloading.",
+    girisYayinda: "Write the image to a microSD card, USB drive or SSD. Compare the SHA-256 value after downloading.",
     girisDeneme: "This is a test release. Earlier images ran on the Orange Pi 5, but this one has not been tested on a real board yet. Don't write it to a drive that holds important files.",
     kurulum: "Setup",
     kurulumAdim: [
       "Download the file and compare the SHA-256 value.",
       "Use balenaEtcher to write it to an empty USB drive, SSD or microSD card. Everything on it will be erased.",
-      "To boot from USB, the board needs U-Boot in its SPI flash. If the SPI flash is empty, try microSD; we have not tested that route yet.",
+      "To boot from USB, the board needs U-Boot in its SPI flash. If the SPI flash is empty, write the image to a microSD card and boot from that.",
       "Turn on the board. If it asks you to log in, enter root / 1234, then choose your own passwords and user name.",
     ],
     kart: "Board",
@@ -101,8 +100,8 @@ const en: AulMetin = {
     gerekliler: [
       { ad: "Board", deger: "Orange Pi 5" },
       { ad: "Power", deger: "At least 5 V, 4 A" },
-      { ad: "Storage", deger: "USB drive or USB SSD" },
-      { ad: "Bootloader", deger: "U-Boot in SPI flash" },
+      { ad: "Storage", deger: "microSD, USB drive or USB SSD" },
+      { ad: "Bootloader", deger: "U-Boot in SPI flash to boot from USB" },
     ],
     bilinen: "Good to know",
     sorunlar: [

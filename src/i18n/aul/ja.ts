@@ -15,7 +15,7 @@ const ja: AulMetin = {
   cizim: "プロセッサーの位置に CarotOS のカメを描いた Orange Pi 5 ボードのイラスト",
   sayilar: [
     {
-      sayi: "≈ 400 MB",
+      sayi: "~400 MB",
       etiket: "アイドル時のメモリー使用量（軽量モード）"
     },
     {
@@ -85,8 +85,8 @@ const ja: AulMetin = {
       ],
       [
         "アイドル時のメモリー",
-        "≈ 550 MB",
-        "≈ 400 MB"
+        "~550 MB",
+        "~400 MB"
       ],
       [
         "標準搭載ツール",
@@ -94,50 +94,24 @@ const ja: AulMetin = {
         "nmap、tcpdump、ufw、nikto、ClamAV。ほかはストアからインストール"
       ]
     ],
-    surum: "リリース",
+    surum: "バージョン",
     donanim: "Orange Pi 5 で動くもの",
     gruplar: [
-      {
-        tur: "tamam",
-        ad: "ボードで確認済み",
-        ogeler: [
-          "HDMI 出力",
-          "イーサネット（1 Gb/s）",
-          "USB 2.0 と USB 3.0",
-          "側面の USB ポート"
-        ]
-      },
-      {
-        tur: "bekliyor",
-        ad: "未確認",
-        ogeler: [
-          "USB Wi-Fi アダプター",
-          "Bluetooth",
-          "サウンド",
-          "microSD からの起動"
-        ]
-      },
-      {
-        tur: "yok",
-        ad: "非対応",
-        ogeler: [
-          "Orange Pi 5B、5 Plus、5 Pro",
-          "その他の ARM ボード"
-        ]
-      }
+      { tur: "tamam", ad: "ボードで確認済み", ogeler: ["HDMI 出力", "イーサネット（1 Gb/s）", "USB 2.0 と USB 3.0", "側面の USB ポート", "USB Wi-Fi アダプター", "Bluetooth", "サウンド", "microSD からの起動"] },
+      { tur: "yok", ad: "非対応", ogeler: ["Orange Pi 5B、5 Plus、5 Pro", "その他の ARM ボード"] },
     ]
   },
   dl: {
     ust: "ダウンロード",
     baslik: "CarotOS AUL",
     giris: "実機で最初から最後までテストするまで、イメージは公開しません。ダウンロードリンクとセットアップ手順は、このページに掲載します。",
-    girisYayinda: "イメージを USB メモリーまたは SSD に書き込んでください。ダウンロード後は SHA-256 の値を照合してください。",
+    girisYayinda: "イメージを microSD カード、USB メモリー、SSD のいずれかに書き込んでください。ダウンロード後は SHA-256 の値を照合してください。",
     girisDeneme: "これはテスト版です。以前のイメージは Orange Pi 5 で動作しましたが、このイメージは実機でまだテストしていません。大切なファイルが入ったドライブには書き込まないでください。",
     kurulum: "セットアップ",
     kurulumAdim: [
       "ファイルをダウンロードし、SHA-256 の値を照合します。",
       "balenaEtcher で、空の USB メモリー、SSD、microSD カードのいずれかに書き込みます。中のデータはすべて消去されます。",
-      "USB から起動するには、ボードの SPI フラッシュに U-Boot が必要です。SPI フラッシュが空の場合は microSD をお試しください。この方法はまだテストしていません。",
+      "USB から起動するには、ボードの SPI フラッシュに U-Boot が必要です。SPI フラッシュが空の場合は、イメージを microSD カードに書き込んで、そこから起動してください。",
       "ボードの電源を入れます。ログインを求められたら root / 1234 と入力し、続けて自分のパスワードとユーザー名を設定します。",
     ],
     kart: "ボード",
@@ -166,11 +140,11 @@ const ja: AulMetin = {
       },
       {
         ad: "ストレージ",
-        deger: "USB メモリーまたは USB SSD"
+        deger: "microSD、USB メモリー、USB SSD のいずれか"
       },
       {
         ad: "ブートローダー",
-        deger: "SPI フラッシュ内の U-Boot"
+        deger: "USB から起動する場合は SPI フラッシュ内の U-Boot"
       }
     ],
     bilinen: "知っておきたいこと",

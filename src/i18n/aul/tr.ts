@@ -12,7 +12,7 @@ const tr = {
   kaynak: "Kaynak kod",
   cizim: "Orange Pi 5 kartının çizimi; işlemcinin yerinde CarotOS kaplumbağası var",
   sayilar: [
-    { sayi: "≈ 400 MB", etiket: "boşta bellek kullanımı (Hafif Mod)" },
+    { sayi: "~400 MB", etiket: "boşta bellek kullanımı (Hafif Mod)" },
     { sayi: "8 GB", etiket: "denendiği kartın belleği" },
     { sayi: "5", etiket: "kurulu güvenlik aracı, ötekiler Mağaza'da" },
     { sayi: "GPL-3.0", etiket: "açık kaynak" },
@@ -61,14 +61,13 @@ const tr = {
     satirlar: [
       ["Cihaz", "64 bit bilgisayar (amd64)", "Orange Pi 5 (arm64)"],
       ["Masaüstü", "XFCE", "IceWM"],
-      ["Boşta bellek", "≈ 550 MB", "≈ 400 MB"],
+      ["Boşta bellek", "~550 MB", "~400 MB"],
       ["Kurulu araçlar", "On güvenlik aracı", "nmap, tcpdump, ufw, nikto, ClamAV; ötekiler Mağaza'dan kurulur"],
     ],
     surum: "Sürüm",
     donanim: "Orange Pi 5'te ne çalışıyor?",
     gruplar: [
-      { tur: "tamam", ad: "Kartta doğrulandı", ogeler: ["HDMI görüntü", "Ethernet (1 Gb/s)", "USB 2.0 ve USB 3.0", "Yandaki USB portu"] },
-      { tur: "bekliyor", ad: "Henüz doğrulanmadı", ogeler: ["USB Wi-Fi adaptörü", "Bluetooth", "Ses", "microSD'den açılış"] },
+      { tur: "tamam", ad: "Kartta doğrulandı", ogeler: ["HDMI görüntü", "Ethernet (1 Gb/s)", "USB 2.0 ve USB 3.0", "Yandaki USB portu", "USB Wi-Fi adaptörü", "Bluetooth", "Ses", "microSD'den açılış"] },
       { tur: "yok", ad: "Desteklenmiyor", ogeler: ["Orange Pi 5B, 5 Plus ve 5 Pro", "Öteki ARM kartlar"] },
     ],
   },
@@ -76,13 +75,13 @@ const tr = {
     ust: "İndirme",
     baslik: "CarotOS AUL",
     giris: "İmaj, gerçek kartta baştan sona denenmeden yayımlanmayacak. İndirme bağlantısı ve kurulum adımları burada açılacak.",
-    girisYayinda: "İmajı USB belleğe ya da SSD'ye yazın. İndirdikten sonra SHA-256 değerini karşılaştırın.",
+    girisYayinda: "İmajı microSD karta, USB belleğe ya da SSD'ye yazın. İndirdikten sonra SHA-256 değerini karşılaştırın.",
     girisDeneme: "Bu bir deneme sürümü. Önceki imajlar Orange Pi 5'te çalıştı, bu imaj ise gerçek kartta henüz denenmedi. İçinde önemli dosyalarınız olan bir diske yazmayın.",
     kurulum: "Kurulum",
     kurulumAdim: [
       "Dosyayı indirin ve SHA-256 değerini karşılaştırın.",
       "balenaEtcher ile boş bir USB belleğe, SSD'ye ya da microSD karta yazın. İçindeki her şey silinir.",
-      "USB'den açılış için kartın SPI belleğinde U-Boot olmalı. SPI bellek boşsa microSD'yi deneyin; bu yolu henüz sınamadık.",
+      "USB'den açılış için kartın SPI belleğinde U-Boot olmalı. SPI bellek boşsa imajı microSD karta yazıp oradan açın.",
       "Kartı açın. Giriş istenirse root / 1234 yazın, ardından kendi parolalarınızı ve kullanıcı adınızı belirleyin.",
     ],
     kart: "Kart",
@@ -99,8 +98,8 @@ const tr = {
     gerekliler: [
       { ad: "Kart", deger: "Orange Pi 5" },
       { ad: "Güç", deger: "En az 5 V, 4 A" },
-      { ad: "Depolama", deger: "USB bellek ya da USB SSD" },
-      { ad: "Önyükleyici", deger: "SPI bellekte U-Boot" },
+      { ad: "Depolama", deger: "microSD, USB bellek ya da USB SSD" },
+      { ad: "Önyükleyici", deger: "USB'den açılış için SPI bellekte U-Boot" },
     ],
     bilinen: "Bilmeniz gerekenler",
     sorunlar: [

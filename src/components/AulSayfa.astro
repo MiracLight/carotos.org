@@ -18,7 +18,7 @@ const { lang } = Astro.props;
 const t = aulMetin(lang);
 const o = t.icerik;
 const d = t.dl;
-const durum = !AUL.yayinda ? t.durum : AUL.deneme ? t.deneme : t.yayinda;
+const durum = !AUL.yayinda ? t.durum : AUL.deneme ? t.deneme : `${t.secim.surum} ${AUL.etiket}`;
 
 const ana = DIL_BILGI[lang].ana;
 const haber = `${ana}#${lang === "tr" ? "surumler" : "releases"}`;
@@ -57,7 +57,7 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
         </div>
         <p class="aul__durum">
           <span class:list={["aul__nokta", { "aul__nokta--acik": AUL.yayinda && !AUL.deneme }]} aria-hidden="true"></span>
-          {AUL.etiket} · {durum}
+          {AUL.yayinda && !AUL.deneme ? durum : `${AUL.etiket} · ${durum}`}
         </p>
       </div>
 
@@ -196,15 +196,15 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
             }
             <tr>
               <th scope="row">{t.secim.surum}</th>
-              <td><a href={`${ana}#${DIL_BILGI[lang].indir}`}>{t.yayinda}</a></td>
-              <td>{AUL.yayinda ? <a href="#indir">{durum}</a> : durum}</td>
+              <td><a href={`${ana}#${DIL_BILGI[lang].indir}`}>{AUL.carotos}</a></td>
+              <td>{AUL.yayinda ? <a href="#indir">{AUL.etiket}</a> : durum}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h3 class="donanim__baslik">{t.secim.donanim}</h3>
-      <div class="grid grid--3">
+      <div class="donanim__grup">
         {
           t.secim.gruplar.map((g) => (
             <div class={`donanim donanim--${g.tur}`}>
@@ -431,6 +431,19 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
   .donanim__baslik {
     margin: clamp(3rem, 6vw, 4.2rem) 0 1.5rem;
   }
+  .donanim__grup {
+    display: grid;
+    gap: var(--gap);
+  }
+  @media (min-width: 700px) {
+    .donanim__grup {
+      grid-template-columns: 2fr 1fr;
+    }
+    .donanim--tamam ul {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--gap);
+    }
+  }
   .donanim h4 {
     margin: 0 0 0.9rem;
     font-family: var(--font-body);
@@ -459,10 +472,6 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
   .donanim--tamam li::before {
     content: "✓";
     color: #1f6a4a;
-  }
-  .donanim--bekliyor li::before {
-    content: "?";
-    color: var(--deep);
   }
   .donanim--yok li::before {
     content: "×";

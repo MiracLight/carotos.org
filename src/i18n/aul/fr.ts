@@ -15,7 +15,7 @@ const fr: AulMetin = {
   cizim: "Dessin d’une carte Orange Pi 5 avec la tortue CarotOS à la place du processeur",
   sayilar: [
     {
-      sayi: "≈ 400 Mo",
+      sayi: "~400 Mo",
       etiket: "mémoire utilisée au repos (mode léger)"
     },
     {
@@ -85,8 +85,8 @@ const fr: AulMetin = {
       ],
       [
         "Mémoire au repos",
-        "≈ 550 Mo",
-        "≈ 400 Mo"
+        "~550 Mo",
+        "~400 Mo"
       ],
       [
         "Outils installés",
@@ -97,47 +97,21 @@ const fr: AulMetin = {
     surum: "Version",
     donanim: "Qu’est-ce qui fonctionne sur l’Orange Pi 5 ?",
     gruplar: [
-      {
-        tur: "tamam",
-        ad: "Vérifié sur la carte",
-        ogeler: [
-          "Affichage HDMI",
-          "Ethernet (1 Gbit/s)",
-          "USB 2.0 et USB 3.0",
-          "Port USB latéral"
-        ]
-      },
-      {
-        tur: "bekliyor",
-        ad: "Pas encore vérifié",
-        ogeler: [
-          "Adaptateurs Wi-Fi USB",
-          "Bluetooth",
-          "Son",
-          "Démarrage depuis une microSD"
-        ]
-      },
-      {
-        tur: "yok",
-        ad: "Non pris en charge",
-        ogeler: [
-          "Orange Pi 5B, 5 Plus et 5 Pro",
-          "Autres cartes ARM"
-        ]
-      }
+      { tur: "tamam", ad: "Vérifié sur la carte", ogeler: ["Affichage HDMI", "Ethernet (1 Gbit/s)", "USB 2.0 et USB 3.0", "Port USB latéral", "Adaptateurs Wi-Fi USB", "Bluetooth", "Son", "Démarrage depuis une microSD"] },
+      { tur: "yok", ad: "Non pris en charge", ogeler: ["Orange Pi 5B, 5 Plus et 5 Pro", "Autres cartes ARM"] },
     ]
   },
   dl: {
     ust: "Téléchargement",
     baslik: "CarotOS AUL",
     giris: "L’image ne sera publiée qu’après un test complet sur une vraie carte. Le lien de téléchargement et les étapes d’installation apparaîtront ici.",
-    girisYayinda: "Écrivez l’image sur une clé USB ou un SSD. Après le téléchargement, comparez la valeur SHA-256.",
+    girisYayinda: "Écrivez l’image sur une carte microSD, une clé USB ou un SSD. Après le téléchargement, comparez la valeur SHA-256.",
     girisDeneme: "Ceci est une version de test. Les images précédentes ont fonctionné sur l’Orange Pi 5, mais celle-ci n’a pas encore été testée sur une vraie carte. Ne l’écrivez pas sur un disque contenant des fichiers importants.",
     kurulum: "Installation",
     kurulumAdim: [
       "Téléchargez le fichier et comparez la valeur SHA-256.",
       "Avec balenaEtcher, écrivez-le sur une clé USB, un SSD ou une carte microSD vide. Tout son contenu sera effacé.",
-      "Pour démarrer en USB, la carte doit avoir U-Boot dans sa mémoire SPI. Si celle-ci est vide, essayez une microSD ; nous n’avons pas encore testé cette méthode.",
+      "Pour démarrer en USB, la carte doit avoir U-Boot dans sa mémoire SPI. Si celle-ci est vide, écrivez l’image sur une carte microSD et démarrez depuis celle-ci.",
       "Allumez la carte. Si une connexion est demandée, saisissez root / 1234, puis choisissez vos mots de passe et votre nom d’utilisateur.",
     ],
     kart: "Carte",
@@ -166,11 +140,11 @@ const fr: AulMetin = {
       },
       {
         ad: "Stockage",
-        deger: "Clé USB ou SSD USB"
+        deger: "microSD, clé USB ou SSD USB"
       },
       {
         ad: "Chargeur d’amorçage",
-        deger: "U-Boot dans la mémoire SPI"
+        deger: "Pour démarrer en USB : U-Boot dans la mémoire SPI"
       }
     ],
     bilinen: "Bon à savoir",

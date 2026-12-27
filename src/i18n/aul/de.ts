@@ -15,7 +15,7 @@ const de: AulMetin = {
   cizim: "Zeichnung eines Orange Pi 5 mit der CarotOS-Schildkröte anstelle des Prozessors",
   sayilar: [
     {
-      sayi: "≈ 400 MB",
+      sayi: "~400 MB",
       etiket: "Speicherverbrauch im Leerlauf (Light-Modus)"
     },
     {
@@ -85,8 +85,8 @@ const de: AulMetin = {
       ],
       [
         "Speicher im Leerlauf",
-        "≈ 550 MB",
-        "≈ 400 MB"
+        "~550 MB",
+        "~400 MB"
       ],
       [
         "Vorinstallierte Tools",
@@ -97,47 +97,21 @@ const de: AulMetin = {
     surum: "Version",
     donanim: "Was funktioniert auf dem Orange Pi 5?",
     gruplar: [
-      {
-        tur: "tamam",
-        ad: "Auf dem Board geprüft",
-        ogeler: [
-          "HDMI-Bild",
-          "Ethernet (1 Gbit/s)",
-          "USB 2.0 und USB 3.0",
-          "Seitlicher USB-Anschluss"
-        ]
-      },
-      {
-        tur: "bekliyor",
-        ad: "Noch nicht geprüft",
-        ogeler: [
-          "USB-WLAN-Adapter",
-          "Bluetooth",
-          "Ton",
-          "Start von microSD"
-        ]
-      },
-      {
-        tur: "yok",
-        ad: "Nicht unterstützt",
-        ogeler: [
-          "Orange Pi 5B, 5 Plus und 5 Pro",
-          "Andere ARM-Boards"
-        ]
-      }
+      { tur: "tamam", ad: "Auf dem Board geprüft", ogeler: ["HDMI-Bild", "Ethernet (1 Gbit/s)", "USB 2.0 und USB 3.0", "Seitlicher USB-Anschluss", "USB-WLAN-Adapter", "Bluetooth", "Ton", "Start von microSD"] },
+      { tur: "yok", ad: "Nicht unterstützt", ogeler: ["Orange Pi 5B, 5 Plus und 5 Pro", "Andere ARM-Boards"] },
     ]
   },
   dl: {
     ust: "Herunterladen",
     baslik: "CarotOS AUL",
     giris: "Das Abbild erscheint erst, wenn es auf einem echten Board von Anfang bis Ende getestet wurde. Download-Link und Einrichtungsschritte finden Sie dann hier.",
-    girisYayinda: "Schreiben Sie das Abbild auf einen USB-Stick oder eine SSD. Vergleichen Sie nach dem Herunterladen den SHA-256-Wert.",
+    girisYayinda: "Schreiben Sie das Abbild auf eine microSD-Karte, einen USB-Stick oder eine SSD. Vergleichen Sie nach dem Herunterladen den SHA-256-Wert.",
     girisDeneme: "Dies ist eine Testversion. Frühere Abbilder liefen auf dem Orange Pi 5, dieses wurde aber noch nicht auf einem echten Board getestet. Schreiben Sie es nicht auf ein Laufwerk mit wichtigen Dateien.",
     kurulum: "Einrichtung",
     kurulumAdim: [
       "Laden Sie die Datei herunter und vergleichen Sie den SHA-256-Wert.",
       "Schreiben Sie sie mit balenaEtcher auf einen leeren USB-Stick, eine SSD oder eine microSD-Karte. Alle Daten darauf werden gelöscht.",
-      "Zum Start über USB braucht das Board U-Boot im SPI-Flash. Ist der SPI-Flash leer, versuchen Sie es mit microSD; diesen Weg haben wir noch nicht getestet.",
+      "Zum Start über USB braucht das Board U-Boot im SPI-Flash. Ist der SPI-Flash leer, schreiben Sie das Abbild auf eine microSD-Karte und starten Sie davon.",
       "Schalten Sie das Board ein. Wird eine Anmeldung verlangt, geben Sie root / 1234 ein und legen Sie danach eigene Passwörter und einen Benutzernamen fest.",
     ],
     kart: "Board",
@@ -166,11 +140,11 @@ const de: AulMetin = {
       },
       {
         ad: "Speicher",
-        deger: "USB-Stick oder USB-SSD"
+        deger: "microSD, USB-Stick oder USB-SSD"
       },
       {
         ad: "Bootloader",
-        deger: "U-Boot im SPI-Flash"
+        deger: "Für den Start über USB: U-Boot im SPI-Flash"
       }
     ],
     bilinen: "Gut zu wissen",

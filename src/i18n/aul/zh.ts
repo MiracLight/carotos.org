@@ -15,7 +15,7 @@ const zh: AulMetin = {
   cizim: "Orange Pi 5 开发板示意图，处理器的位置是 CarotOS 海龟",
   sayilar: [
     {
-      sayi: "≈ 400 MB",
+      sayi: "~400 MB",
       etiket: "空闲内存占用（轻量模式）"
     },
     {
@@ -85,8 +85,8 @@ const zh: AulMetin = {
       ],
       [
         "空闲内存",
-        "≈ 550 MB",
-        "≈ 400 MB"
+        "~550 MB",
+        "~400 MB"
       ],
       [
         "预装工具",
@@ -97,47 +97,21 @@ const zh: AulMetin = {
     surum: "版本",
     donanim: "Orange Pi 5 上哪些功能可用？",
     gruplar: [
-      {
-        tur: "tamam",
-        ad: "已在开发板上验证",
-        ogeler: [
-          "HDMI 显示",
-          "以太网（1 Gb/s）",
-          "USB 2.0 和 USB 3.0",
-          "侧面 USB 接口"
-        ]
-      },
-      {
-        tur: "bekliyor",
-        ad: "尚未验证",
-        ogeler: [
-          "USB Wi-Fi 适配器",
-          "蓝牙",
-          "音频",
-          "从 microSD 启动"
-        ]
-      },
-      {
-        tur: "yok",
-        ad: "不支持",
-        ogeler: [
-          "Orange Pi 5B、5 Plus 和 5 Pro",
-          "其他 ARM 开发板"
-        ]
-      }
+      { tur: "tamam", ad: "已在开发板上验证", ogeler: ["HDMI 显示", "以太网（1 Gb/s）", "USB 2.0 和 USB 3.0", "侧面 USB 接口", "USB Wi-Fi 适配器", "蓝牙", "音频", "从 microSD 启动"] },
+      { tur: "yok", ad: "不支持", ogeler: ["Orange Pi 5B、5 Plus 和 5 Pro", "其他 ARM 开发板"] },
     ]
   },
   dl: {
     ust: "下载",
     baslik: "CarotOS AUL",
     giris: "在真实开发板上完成全流程测试之前，我们不会发布镜像。下载链接和安装步骤届时会出现在这里。",
-    girisYayinda: "将镜像写入 U 盘或 SSD。下载后请核对 SHA-256 值。",
+    girisYayinda: "将镜像写入 microSD 卡、U 盘或 SSD。下载后请核对 SHA-256 值。",
     girisDeneme: "这是测试版。之前的镜像可在 Orange Pi 5 上运行，但此镜像尚未在真实开发板上测试。请勿写入存有重要文件的磁盘。",
     kurulum: "安装",
     kurulumAdim: [
       "下载文件并核对 SHA-256 值。",
       "用 balenaEtcher 写入空的 U 盘、SSD 或 microSD 卡。其中的所有数据都会被清除。",
-      "从 USB 启动需要开发板的 SPI 闪存中有 U-Boot。如果 SPI 闪存为空，请尝试 microSD；我们尚未测试这种方式。",
+      "从 USB 启动需要开发板的 SPI 闪存中有 U-Boot。如果 SPI 闪存为空，请将镜像写入 microSD 卡并从该卡启动。",
       "打开开发板电源。如果要求登录，请输入 root / 1234，然后设置自己的密码和用户名。",
     ],
     kart: "开发板",
@@ -166,11 +140,11 @@ const zh: AulMetin = {
       },
       {
         ad: "存储",
-        deger: "U 盘或 USB SSD"
+        deger: "microSD、U 盘或 USB SSD"
       },
       {
         ad: "引导程序",
-        deger: "SPI 闪存中的 U-Boot"
+        deger: "从 USB 启动时：SPI 闪存中的 U-Boot"
       }
     ],
     bilinen: "使用须知",

@@ -15,7 +15,7 @@ const es: AulMetin = {
   cizim: "Dibujo de una placa Orange Pi 5 con la tortuga de CarotOS en el lugar del procesador",
   sayilar: [
     {
-      sayi: "≈ 400 MB",
+      sayi: "~400 MB",
       etiket: "memoria en reposo (modo ligero)"
     },
     {
@@ -85,8 +85,8 @@ const es: AulMetin = {
       ],
       [
         "Memoria en reposo",
-        "≈ 550 MB",
-        "≈ 400 MB"
+        "~550 MB",
+        "~400 MB"
       ],
       [
         "Herramientas instaladas",
@@ -97,47 +97,21 @@ const es: AulMetin = {
     surum: "Versión",
     donanim: "¿Qué funciona en la Orange Pi 5?",
     gruplar: [
-      {
-        tur: "tamam",
-        ad: "Verificado en la placa",
-        ogeler: [
-          "Imagen por HDMI",
-          "Ethernet (1 Gb/s)",
-          "USB 2.0 y USB 3.0",
-          "Puerto USB lateral"
-        ]
-      },
-      {
-        tur: "bekliyor",
-        ad: "Aún sin verificar",
-        ogeler: [
-          "Adaptadores Wi-Fi USB",
-          "Bluetooth",
-          "Sonido",
-          "Arranque desde microSD"
-        ]
-      },
-      {
-        tur: "yok",
-        ad: "Sin soporte",
-        ogeler: [
-          "Orange Pi 5B, 5 Plus y 5 Pro",
-          "Otras placas ARM"
-        ]
-      }
+      { tur: "tamam", ad: "Verificado en la placa", ogeler: ["Imagen por HDMI", "Ethernet (1 Gb/s)", "USB 2.0 y USB 3.0", "Puerto USB lateral", "Adaptadores Wi-Fi USB", "Bluetooth", "Sonido", "Arranque desde microSD"] },
+      { tur: "yok", ad: "Sin soporte", ogeler: ["Orange Pi 5B, 5 Plus y 5 Pro", "Otras placas ARM"] },
     ]
   },
   dl: {
     ust: "Descarga",
     baslik: "CarotOS AUL",
     giris: "No publicaremos la imagen hasta probarla de principio a fin en una placa real. El enlace de descarga y los pasos de instalación aparecerán aquí.",
-    girisYayinda: "Graba la imagen en una memoria USB o un SSD. Después de descargarla, compara el valor SHA-256.",
+    girisYayinda: "Graba la imagen en una microSD, una memoria USB o un SSD. Después de descargarla, compara el valor SHA-256.",
     girisDeneme: "Esta es una versión de prueba. Las imágenes anteriores funcionaron en la Orange Pi 5, pero esta aún no se ha probado en una placa real. No la grabes en un disco con archivos importantes.",
     kurulum: "Instalación",
     kurulumAdim: [
       "Descarga el archivo y compara el valor SHA-256.",
       "Grábalo con balenaEtcher en una memoria USB, un SSD o una microSD vacíos. Se borrará todo su contenido.",
-      "Para arrancar desde USB, la placa necesita U-Boot en la memoria SPI. Si está vacía, prueba con microSD; aún no hemos probado esa vía.",
+      "Para arrancar desde USB, la placa necesita U-Boot en la memoria SPI. Si está vacía, graba la imagen en una microSD y arranca desde ella.",
       "Enciende la placa. Si pide iniciar sesión, escribe root / 1234 y después elige tus contraseñas y tu nombre de usuario.",
     ],
     kart: "Placa",
@@ -166,11 +140,11 @@ const es: AulMetin = {
       },
       {
         ad: "Almacenamiento",
-        deger: "Memoria USB o SSD USB"
+        deger: "microSD, memoria USB o SSD USB"
       },
       {
         ad: "Gestor de arranque",
-        deger: "U-Boot en la memoria SPI"
+        deger: "Para arrancar desde USB: U-Boot en la memoria SPI"
       }
     ],
     bilinen: "Conviene saber",

@@ -313,6 +313,7 @@ const adresler = [DIL_BILGI[lang].aul, bolumYolu(lang, "indir"), `${ana}#${lang 
   }
   .araclar {
     display: flex;
+    direction: ltr; /* sola/sağa düğmeleri Arapçada da yönüne göre dursun */
     align-items: center;
     gap: 0.35rem;
   }
@@ -433,6 +434,11 @@ const adresler = [DIL_BILGI[lang].aul, bolumYolu(lang, "indir"), `${ana}#${lang 
     .araclar {
       width: 100%;
       justify-content: space-between;
+      gap: 0;
+    }
+    .araclar .araclar__soz {
+      padding-inline: 0.5rem;
+      font-size: 0.88rem;
     }
   }
 </style>

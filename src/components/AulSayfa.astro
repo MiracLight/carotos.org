@@ -18,6 +18,7 @@ const { lang } = Astro.props;
 const t = aulMetin(lang);
 const o = t.icerik;
 const d = t.dl;
+const durum = !AUL.yayinda ? t.durum : AUL.deneme ? t.deneme : t.yayinda;
 
 const ana = DIL_BILGI[lang].ana;
 const haber = `${ana}#${lang === "tr" ? "surumler" : "releases"}`;
@@ -55,8 +56,8 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
           <a class="btn btn--ghost" href={AUL.kaynak} target="_blank" rel="noopener noreferrer">{t.kaynak}</a>
         </div>
         <p class="aul__durum">
-          <span class:list={["aul__nokta", { "aul__nokta--acik": AUL.yayinda }]} aria-hidden="true"></span>
-          {AUL.etiket} · {AUL.yayinda ? t.yayinda : t.durum}
+          <span class:list={["aul__nokta", { "aul__nokta--acik": AUL.yayinda && !AUL.deneme }]} aria-hidden="true"></span>
+          {AUL.etiket} · {durum}
         </p>
       </div>
 
@@ -196,7 +197,7 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
             <tr>
               <th scope="row">{t.secim.surum}</th>
               <td><a href={`${ana}#${DIL_BILGI[lang].indir}`}>{t.yayinda}</a></td>
-              <td>{AUL.yayinda ? <a href="#indir">{t.yayinda}</a> : t.durum}</td>
+              <td>{AUL.yayinda ? <a href="#indir">{durum}</a> : durum}</td>
             </tr>
           </tbody>
         </table>
@@ -231,7 +232,7 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
               <p class="dl__arch">Orange Pi 5</p>
               <p class="dl__isa mono">arm64</p>
             </div>
-            <span class:list={["dl__badge", { "dl__badge--bekle": !AUL.yayinda }]}>{AUL.yayinda ? t.yayinda : t.durum}</span>
+            <span class:list={["dl__badge", { "dl__badge--bekle": !AUL.yayinda || AUL.deneme }]}>{durum}</span>
           </div>
 
           {
@@ -255,6 +256,10 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
                     <code>{AUL.sha256}</code>
                   </p>
                   <a class="verify__link" href={AUL.shaUrl}>{AUL.dosya}.sha256</a>
+                </div>
+                <div class="kalan kurulum">
+                  <p class="kalan__baslik">{d.kurulum}</p>
+                  <ol>{d.kurulumAdim.map((a) => <li>{a}</li>)}</ol>
                 </div>
               </Fragment>
             ) : (
@@ -516,6 +521,29 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
     margin-top: 0.5em;
     background: var(--kelp);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .kurulum {
+    margin-top: 1.9rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(169, 198, 224, 0.2);
+  }
+  .kurulum ol {
+    margin: 0;
+    padding-inline-start: 1.3rem;
+    display: grid;
+    gap: 0.7rem;
+    color: var(--on-dark-soft);
+  }
+  .kurulum li {
+    display: list-item;
+    padding-inline-start: 0.35rem;
+  }
+  .kurulum li::before {
+    content: none;
+  }
+  .kurulum li::marker {
+    color: var(--kelp);
+    font-weight: 600;
   }
   .kalan__not {
     margin: 0.9rem 0 0;

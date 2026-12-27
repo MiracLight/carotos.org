@@ -17,7 +17,7 @@ const t = aulMetin(lang);
     <p class="soon__isa mono">arm64 · Orange Pi 5</p>
   </div>
   <p class="soon__note">{t.anaKart.not}</p>
-  <span class="soon__tag">{AUL.yayinda ? t.yayinda : t.durum}</span>
+  <span class="soon__tag">{!AUL.yayinda ? t.durum : AUL.deneme ? t.deneme : t.yayinda}</span>
   <p class="soon__git"><a href={DIL_BILGI[lang].aul}>{t.anaKart.baglanti}</a></p>
 </article>
 

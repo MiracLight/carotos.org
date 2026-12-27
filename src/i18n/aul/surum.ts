@@ -5,16 +5,18 @@
    dillerde açılır. Eksik alan varsa derleme durur, yarım bağlantı yayına çıkmaz.
    ------------------------------------------------------------------ */
 export const AUL = {
-  yayinda: false,
+  yayinda: true,
+  /** Kartta baştan sona denenmemiş imaj: her yerde "deneme sürümü" yazar. Denenince false yap. */
+  deneme: true,
   etiket: "1.1",
   /** Yayın tarihi, YYYY-AA-GG */
-  tarih: "",
-  dosya: "",
+  tarih: "2026-12-27",
+  dosya: "carotos-aul-1.1-orangepi5.img.xz",
   /** İndirilen dosyanın boyutu (bayt) */
-  bayt: 0,
-  sha256: "",
-  url: "",
-  shaUrl: "",
+  bayt: 842133588,
+  sha256: "aee150ab1209e9fc01a82b287962713e7088b6911c13a4dc638d9f1c58dac7e8",
+  url: "https://download.carotos.org/carotos-aul-1.1-orangepi5.img.xz",
+  shaUrl: "https://download.carotos.org/carotos-aul-1.1-orangepi5.img.xz.sha256",
   kaynak: "https://github.com/MiracLight/CarotOS-AUL",
 };
 

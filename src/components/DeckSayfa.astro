@@ -1,0 +1,438 @@
+---
+/**
+ * CarotDeck sayfası (bütün diller): etkileşimli 3B model.
+ * Metinler: src/i18n/carotdeck/<dil>.ts · Parçalar: src/i18n/carotdeck/veri.ts
+ * Görüntüleyici: src/scripts/carotdeck3b.js (three.js, yalnız bu sayfada yüklenir)
+ */
+import Base from "../layouts/Base.astro";
+import Wave from "./Wave.astro";
+import "../styles/anasayfa.css";
+import { DIL_BILGI, bolumYolu, type Dil } from "../i18n/diller";
+import { deckMetin } from "../i18n/carotdeck";
+import { PARCALAR } from "../i18n/carotdeck/veri";
+
+interface Props {
+  lang: Dil;
+}
+
+const { lang } = Astro.props;
+const t = deckMetin(lang);
+const m = t.model;
+const ana = DIL_BILGI[lang].ana;
+const adresler = [DIL_BILGI[lang].aul, bolumYolu(lang, "indir"), `${ana}#${lang === "tr" ? "surumler" : "releases"}`];
+---
+
+<Base lang={lang} title={t.baslik} description={t.aciklama}>
+  <section class="band band--foam deck">
+    <div class="wrap">
+      <div class="deck__bas">
+        <div>
+          <p class="eyebrow">{t.ust}</p>
+          <h1>CarotDeck</h1>
+        </div>
+        <p class="lede">{t.giris}</p>
+      </div>
+
+      <div class="sahne" data-sahne role="group" aria-label={m.bolge}>
+        <div class="sahne__orta">
+          <div class="sahne__tuval" data-tuval>
+            <img class="sahne__resim" src="/3b/carotdeck.webp" alt={m.gorsel} width="1200" height="800" decoding="async" />
+          </div>
+          <p class="sahne__durum" data-durum hidden data-hata={m.hata}>{m.yukleniyor}</p>
+
+          <div class="sahne__bilgi" data-bilgi aria-live="polite">
+            <p class="sahne__ipucu" data-ipucu>{m.ipucu}</p>
+            <div data-secili hidden>
+              <h2 data-ad></h2>
+              <p data-metin></p>
+            </div>
+          </div>
+
+          <div class="sahne__alt" data-alt hidden>
+            <div class="kipler" role="group" aria-label={m.kipAria}>
+              {m.kipler.map((k, i) => <button type="button" data-kip={i} aria-pressed={i === 0 ? "true" : "false"}>{k}</button>)}
+            </div>
+            <div class="araclar">
+              <button type="button" data-is="sola" aria-label={m.sola} title={m.sola}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.5h9a6 6 0 0 1 0 12h-2"></path></svg>
+              </button>
+              <button type="button" data-is="saga" aria-label={m.saga} title={m.saga}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4.5 4.5L16 14m4-4.5h-9a6 6 0 0 0 0 12h2"></path></svg>
+              </button>
+              <button type="button" data-is="uzak" aria-label={m.uzaklas} title={m.uzaklas}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg>
+              </button>
+              <button type="button" data-is="yakin" aria-label={m.yaklas} title={m.yaklas}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </button>
+              <button type="button" class="araclar__soz" data-is="sifirla">{m.sifirla}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sahne__liste">
+          <h2>{m.liste}</h2>
+          <ul>
+            {
+              PARCALAR.map((p) => (
+                <li>
+                  <button type="button" data-parca={p.kod} data-metin={t.parcalar[p.kod].metin} aria-pressed="false">
+                    {t.parcalar[p.kod].ad}
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <dl class="facts">
+        {
+          t.sayilar.map((s) => (
+            <div class="facts__item">
+              <dt class="facts__num">{s.sayi}</dt>
+              <dd class="facts__label">{s.etiket}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <Wave from="#f4f9fd" to="#deedf8" />
+
+  <section class="band band--shallow">
+    <div class="wrap">
+      <p class="eyebrow">{t.durum.ust}</p>
+      <h2 class="sec__title">{t.durum.baslik}</h2>
+      <div class="grid grid--3 sec__grid">
+        {
+          t.durum.kartlar.map((k, i) => (
+            <article class="card deck__kart">
+              <h3>{k.baslik}</h3>
+              <p>{k.metin}</p>
+              <p><a href={adresler[i]}>{k.baglanti}</a></p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Wave from="#deedf8" to="#0b2e52" />
+</Base>
+
+<script>
+  import { PARCALAR } from "../i18n/carotdeck/veri";
+
+  const sahne = document.querySelector<HTMLElement>("[data-sahne]");
+  if (sahne) kur(sahne);
+
+  function kur(sahne: HTMLElement) {
+    const bul = <T extends HTMLElement>(s: string) => sahne.querySelector<T>(s)!;
+    const tuval = bul("[data-tuval]");
+    const durum = bul("[data-durum]");
+    const alt = bul("[data-alt]");
+    const ipucu = bul("[data-ipucu]");
+    const secili = bul("[data-secili]");
+    const parcaDugmeleri = [...sahne.querySelectorAll<HTMLButtonElement>("[data-parca]")];
+    const kipDugmeleri = [...sahne.querySelectorAll<HTMLButtonElement>(".kipler [data-kip]")];
+    type Gorunum = Awaited<ReturnType<(typeof import("../scripts/carotdeck3b.js"))["baslat"]>>;
+    let g: Gorunum | null = null;
+
+    /* Liste, 3B model açılmasa da parça açıklamalarını gösterir */
+    function goster(kod: string | null) {
+      const d = parcaDugmeleri.find((x) => x.dataset.parca === kod);
+      parcaDugmeleri.forEach((x) => x.setAttribute("aria-pressed", String(x === d)));
+      ipucu.hidden = !!d;
+      secili.hidden = !d;
+      if (d) {
+        bul("[data-ad]").textContent = d.textContent!.trim();
+        bul("[data-secili] [data-metin]").textContent = d.dataset.metin!;
+      }
+    }
+
+    parcaDugmeleri.forEach((d) =>
+      d.addEventListener("click", () => {
+        const kod = d.getAttribute("aria-pressed") === "true" ? null : d.dataset.parca!;
+        if (g) g.sec(kod);
+        else goster(kod);
+      }),
+    );
+
+    async function yukle() {
+      durum.hidden = false;
+      try {
+        const { baslat } = await import("../scripts/carotdeck3b.js");
+        g = await baslat(tuval, {
+          gruplar: Object.fromEntries(PARCALAR.map((p) => [p.kod, [...p.dugumler]])),
+          modelYolu: "/3b/carotdeck.glb",
+          secildi: goster,
+          kipDegisti: (k: number) => kipDugmeleri.forEach((d, i) => d.setAttribute("aria-pressed", String(i === k))),
+        });
+        tuval.querySelector("img")?.remove();
+        durum.hidden = true;
+        alt.hidden = false;
+        kipDugmeleri.forEach((d, i) => d.addEventListener("click", () => g!.kipSec(i)));
+        const isler: Record<string, () => void> = {
+          sola: () => g!.dondur(-30),
+          saga: () => g!.dondur(30),
+          yakin: () => g!.yaklas(0.82),
+          uzak: () => g!.yaklas(1.22),
+          sifirla: () => g!.sifirla(),
+        };
+        sahne.querySelectorAll<HTMLButtonElement>("[data-is]").forEach((d) => d.addEventListener("click", isler[d.dataset.is!]));
+      } catch (e) {
+        console.warn("CarotDeck 3B:", e);
+        durum.hidden = true;
+        ipucu.textContent = durum.dataset.hata!;
+      }
+    }
+
+    const izle = new IntersectionObserver(
+      ([x]) => {
+        if (!x.isIntersecting) return;
+        izle.disconnect();
+        yukle();
+      },
+      { rootMargin: "200px" },
+    );
+    izle.observe(sahne);
+  }
+</script>
+
+<style>
+  .deck {
+    padding-top: clamp(2.6rem, 5vw, 4rem);
+  }
+  .deck__bas {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 1rem clamp(1.5rem, 5vw, 4rem);
+  }
+  .deck__bas h1 {
+    font-size: clamp(2.7rem, 7vw, 5rem);
+  }
+  .deck__bas .lede {
+    max-width: 46ch;
+  }
+
+  /* --- Sahne --- */
+  .sahne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    margin-top: clamp(1.6rem, 3vw, 2.4rem);
+    border: 1.5px solid rgba(24, 95, 165, 0.22);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #fff;
+  }
+  .sahne__orta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: linear-gradient(#e6f1fa, #fbfdff 78%);
+  }
+  .sahne__tuval {
+    position: relative;
+    height: clamp(340px, 56vh, 560px);
+    overflow: hidden;
+  }
+  .sahne__tuval :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .sahne__resim {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sahne__durum {
+    position: absolute;
+    top: 1rem;
+    inset-inline-start: 1.2rem;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .sahne__bilgi {
+    min-height: 6.4rem;
+    padding: 0 1.4rem 0.9rem;
+  }
+  .sahne__bilgi h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.012em;
+  }
+  .sahne__bilgi p {
+    margin: 0.35rem 0 0;
+    max-width: 60ch;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .sahne__alt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.9rem 1.4rem;
+    border-top: 1px solid rgba(24, 95, 165, 0.15);
+    background: #fff;
+  }
+  .sahne__alt[hidden] {
+    display: none;
+  }
+  .sahne button {
+    font: inherit;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .kipler {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--shallow);
+  }
+  .kipler button {
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--deep);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .kipler button[aria-pressed="true"] {
+    background: var(--deep);
+    color: #fff;
+  }
+  .araclar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .araclar button {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--deep);
+  }
+  .araclar button:hover {
+    background: var(--shallow);
+  }
+  .araclar .araclar__soz {
+    padding-inline: 0.9rem;
+    border-radius: 999px;
+    font-size: 0.93rem;
+    font-weight: 500;
+  }
+  .araclar svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* --- Parça listesi --- */
+  .sahne__liste {
+    padding: 1.3rem 0.8rem 1rem;
+    border-inline-start: 1px solid rgba(24, 95, 165, 0.15);
+  }
+  .sahne__liste h2 {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+    padding-inline: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .sahne__liste ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sahne__liste button {
+    width: 100%;
+    padding: 0.46rem 0.8rem;
+    border-radius: var(--r-sm);
+    text-align: start;
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+  .sahne__liste button:hover {
+    background: var(--foam);
+    color: var(--deep);
+  }
+  .sahne__liste button[aria-pressed="true"] {
+    background: var(--shallow);
+    color: var(--deep);
+    font-weight: 600;
+  }
+  .deck .facts {
+    margin-top: clamp(2.4rem, 5vw, 3.6rem);
+  }
+  .deck__kart p:last-child {
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .deck__bas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sahne {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sahne__liste {
+      border-inline-start: 0;
+      border-top: 1px solid rgba(24, 95, 165, 0.15);
+    }
+    .sahne__liste ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-inline: 0.8rem;
+    }
+    .sahne__liste button {
+      width: auto;
+      border: 1px solid rgba(24, 95, 165, 0.25);
+      border-radius: 999px;
+      padding-inline: 0.95rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .sahne__tuval {
+      height: 330px;
+    }
+    .sahne__bilgi {
+      min-height: 8.6rem;
+      padding-inline: 1rem;
+    }
+    .sahne__alt {
+      padding: 0.8rem;
+    }
+    .kipler {
+      width: 100%;
+    }
+    .kipler button {
+      flex: 1;
+      padding: 0.55rem 0.4rem;
+      font-size: 0.88rem;
+      line-height: 1.25;
+    }
+    .araclar {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

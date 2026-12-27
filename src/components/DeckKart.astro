@@ -1,0 +1,34 @@
+---
+/** Ana sayfadaki "Planlanan projeler" bölümünde CarotDeck kartı. */
+import { DIL_BILGI, type Dil } from "../i18n/diller";
+import { deckMetin } from "../i18n/carotdeck";
+
+interface Props {
+  lang: Dil;
+}
+const { lang } = Astro.props;
+const t = deckMetin(lang).anaKart;
+---
+
+<article class="soon deck">
+  <p class="soon__arch">CarotDeck</p>
+  <p class="soon__note">{t.not}</p>
+  <span class="soon__tag">{t.etiket}</span>
+  <p class="deck__git"><a href={DIL_BILGI[lang].deck}>{t.baglanti}</a></p>
+</article>
+
+<style>
+  .deck {
+    margin-top: 1.6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(169, 198, 224, 0.16);
+  }
+  .deck__git {
+    margin: 1rem 0 0;
+    font-size: 0.92rem;
+  }
+  .deck__git a {
+    color: var(--kelp);
+    text-decoration-color: rgba(169, 219, 196, 0.4);
+  }
+</style>

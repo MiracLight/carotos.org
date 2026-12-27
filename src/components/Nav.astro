@@ -13,6 +13,7 @@ const links = [
   { href: bolumYolu(lang, "felsefe"), label: t.approach },
   { href: bolumYolu(lang, "icinde"), label: t.apps },
   { href: sayfaYolu(lang, "aul"), label: "AUL" },
+  { href: sayfaYolu(lang, "deck"), label: "CarotDeck" },
   { href: sayfaYolu(lang, "notlar"), label: t.changelog },
 ];
 
@@ -72,6 +73,18 @@ const diller = DILLER.map((d) => ({
               </li>
             ))
           }
+        </ul>
+      </details>
+      {/* Dar ekranda sayfa bağlantıları bu menüde */}
+      <details class="nav__lang nav__menu" data-dil-secici>
+        <summary aria-label={t.menuAria} title={t.menuAria}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+        <ul class="nav__lang-menu" role="list">
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li class="nav__menu-indir"><a href={bolumYolu(lang, "indir")}>{t.download}</a></li>
         </ul>
       </details>
     </div>
@@ -231,18 +244,40 @@ const diller = DILLER.map((d) => ({
     min-width: 1.6rem;
   }
 
-  /* Dar ekranda ara bağlantılar gizlenir; logo, indir ve dil kalır.
-     Sayfa tek uzun kaydırma olduğu için bu kayıp kritik değil. */
-  @media (max-width: 780px) {
+  .nav__menu,
+  .nav__menu-indir {
+    display: none;
+  }
+  .nav__menu summary {
+    padding: 0.42rem 0.55rem;
+  }
+
+  /* Dar ekranda bağlantılar açılır menüye geçer; uzun dillerde de sığsın diye sınır geniş */
+  @media (max-width: 1060px) {
     .nav__links {
       display: none;
     }
+    .nav__end {
+      margin-inline-start: auto;
+    }
+    .nav__menu {
+      display: block;
+    }
   }
 
-  @media (max-width: 380px) {
-    .nav__inner,
+  /* Telefonda İndir düğmesi de menüye girer */
+  @media (max-width: 480px) {
+    .nav__inner {
+      gap: 0.75rem;
+    }
     .nav__end {
-      gap: 0.5rem;
+      gap: 0.6rem;
+    }
+    .nav__cta {
+      display: none;
+    }
+    .nav__menu-indir {
+      display: block;
     }
   }
 </style>

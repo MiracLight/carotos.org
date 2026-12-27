@@ -76,7 +76,8 @@ const tr = {
     ust: "İndirme",
     baslik: "CarotOS AUL",
     giris: "İmaj, gerçek kartta baştan sona denenmeden yayımlanmayacak. İndirme bağlantısı ve kurulum adımları burada açılacak.",
-    girisYayinda: "Bu bir deneme sürümü. Önceki imajlar Orange Pi 5'te çalıştı, bu imaj ise gerçek kartta henüz denenmedi. İçinde önemli dosyalarınız olan bir diske yazmayın.",
+    girisYayinda: "İmajı USB belleğe ya da SSD'ye yazın. İndirdikten sonra SHA-256 değerini karşılaştırın.",
+    girisDeneme: "Bu bir deneme sürümü. Önceki imajlar Orange Pi 5'te çalıştı, bu imaj ise gerçek kartta henüz denenmedi. İçinde önemli dosyalarınız olan bir diske yazmayın.",
     kurulum: "Kurulum",
     kurulumAdim: [
       "Dosyayı indirin ve SHA-256 değerini karşılaştırın.",

@@ -131,7 +131,8 @@ const zh: AulMetin = {
     ust: "下载",
     baslik: "CarotOS AUL",
     giris: "在真实开发板上完成全流程测试之前，我们不会发布镜像。下载链接和安装步骤届时会出现在这里。",
-    girisYayinda: "这是测试版。之前的镜像可在 Orange Pi 5 上运行，但此镜像尚未在真实开发板上测试。请勿写入存有重要文件的磁盘。",
+    girisYayinda: "将镜像写入 U 盘或 SSD。下载后请核对 SHA-256 值。",
+    girisDeneme: "这是测试版。之前的镜像可在 Orange Pi 5 上运行，但此镜像尚未在真实开发板上测试。请勿写入存有重要文件的磁盘。",
     kurulum: "安装",
     kurulumAdim: [
       "下载文件并核对 SHA-256 值。",

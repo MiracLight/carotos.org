@@ -131,7 +131,8 @@ const es: AulMetin = {
     ust: "Descarga",
     baslik: "CarotOS AUL",
     giris: "No publicaremos la imagen hasta probarla de principio a fin en una placa real. El enlace de descarga y los pasos de instalación aparecerán aquí.",
-    girisYayinda: "Esta es una versión de prueba. Las imágenes anteriores funcionaron en la Orange Pi 5, pero esta aún no se ha probado en una placa real. No la grabes en un disco con archivos importantes.",
+    girisYayinda: "Graba la imagen en una memoria USB o un SSD. Después de descargarla, compara el valor SHA-256.",
+    girisDeneme: "Esta es una versión de prueba. Las imágenes anteriores funcionaron en la Orange Pi 5, pero esta aún no se ha probado en una placa real. No la grabes en un disco con archivos importantes.",
     kurulum: "Instalación",
     kurulumAdim: [
       "Descarga el archivo y compara el valor SHA-256.",

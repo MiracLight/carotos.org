@@ -7,7 +7,7 @@
 export const AUL = {
   yayinda: true,
   /** Kartta baştan sona denenmemiş imaj: her yerde "deneme sürümü" yazar. Denenince false yap. */
-  deneme: true,
+  deneme: false,
   etiket: "1.1",
   /** Yayın tarihi, YYYY-AA-GG */
   tarih: "2026-12-27",

@@ -223,7 +223,7 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
     <div class="wrap">
       <p class="eyebrow">{d.ust}</p>
       <h2 class="sec__title">{d.baslik} {AUL.etiket}</h2>
-      <p class="lede sec__lede">{AUL.yayinda ? d.girisYayinda : d.giris}</p>
+      <p class="lede sec__lede">{!AUL.yayinda ? d.giris : AUL.deneme ? d.girisDeneme : d.girisYayinda}</p>
 
       <div class="dl">
         <article class:list={["dl__card", { "dl__card--bekle": !AUL.yayinda }]}>

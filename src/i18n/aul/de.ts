@@ -131,7 +131,8 @@ const de: AulMetin = {
     ust: "Herunterladen",
     baslik: "CarotOS AUL",
     giris: "Das Abbild erscheint erst, wenn es auf einem echten Board von Anfang bis Ende getestet wurde. Download-Link und Einrichtungsschritte finden Sie dann hier.",
-    girisYayinda: "Dies ist eine Testversion. Frühere Abbilder liefen auf dem Orange Pi 5, dieses wurde aber noch nicht auf einem echten Board getestet. Schreiben Sie es nicht auf ein Laufwerk mit wichtigen Dateien.",
+    girisYayinda: "Schreiben Sie das Abbild auf einen USB-Stick oder eine SSD. Vergleichen Sie nach dem Herunterladen den SHA-256-Wert.",
+    girisDeneme: "Dies ist eine Testversion. Frühere Abbilder liefen auf dem Orange Pi 5, dieses wurde aber noch nicht auf einem echten Board getestet. Schreiben Sie es nicht auf ein Laufwerk mit wichtigen Dateien.",
     kurulum: "Einrichtung",
     kurulumAdim: [
       "Laden Sie die Datei herunter und vergleichen Sie den SHA-256-Wert.",

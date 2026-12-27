@@ -4,6 +4,7 @@ import Wave from "../../components/Wave.astro";
 import Turtle from "../../components/Turtle.astro";
 import Slayt from "../../components/Slayt.astro";
 import Minigame from "../../components/Minigame.astro";
+import AulKart from "../../components/AulKart.astro";
 import "../../styles/anasayfa.css";
 
 /* ------------------------------------------------------------------
@@ -734,16 +735,7 @@ const tools = [
           <div class="dl__soon">
           <p class="dl__soon-title">计划中的项目</p>
 
-          <article class="soon">
-            <div>
-              <p class="soon__arch">CarotOS AUL</p>
-              <p class="soon__isa mono">arm64</p>
-            </div>
-            <p class="soon__note">
-              基于 Armbian 的轻量版本（Armbian Ultra Light）。在 Orange Pi 5 等 arm64 开发板上运行 IceWM。空闲内存占用目标为 200 MB。
-            </p>
-            <span class="soon__tag">开发中</span>
-          </article>
+          <AulKart lang="zh" />
 
             <p class="dl__soon-foot">
               便携硬件项目 CarotDeck 将在之后推出。

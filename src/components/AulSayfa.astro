@@ -1,0 +1,672 @@
+---
+/**
+ * CarotOS AUL sayfası (bütün diller).
+ * Metinler: src/i18n/aul/<dil>.ts · Sürüm ve indirme bilgisi: src/i18n/aul/surum.ts
+ */
+import Base from "../layouts/Base.astro";
+import Wave from "./Wave.astro";
+import "../styles/anasayfa.css";
+import { DIL_BILGI, type Dil } from "../i18n/diller";
+import { aulMetin } from "../i18n/aul";
+import { AUL } from "../i18n/aul/surum";
+
+interface Props {
+  lang: Dil;
+}
+
+const { lang } = Astro.props;
+const t = aulMetin(lang);
+const o = t.olcum;
+const d = t.dl;
+
+const ana = DIL_BILGI[lang].ana;
+const haber = `${ana}#${lang === "tr" ? "surumler" : "releases"}`;
+const yerel = DIL_BILGI[lang].hreflang;
+const boyut = AUL.bayt
+  ? `${(AUL.bayt / 1e9).toLocaleString(yerel, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${d.birim}`
+  : "";
+const tarih = AUL.tarih
+  ? new Date(`${AUL.tarih}T00:00:00Z`).toLocaleDateString(yerel, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  : "";
+
+const katkilar = [
+  { no: "armbian/build#12124", url: "https://github.com/armbian/build/pull/12124" },
+  { no: "armbian/build#12127", url: "https://github.com/armbian/build/pull/12127" },
+];
+
+/* Genel amaçlı giriş-çıkış iğneleri: 13 x 2 */
+const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, y: 40 + Math.floor(i / 13) * 13 }));
+---
+
+<Base lang={lang} title={t.baslik} description={t.aciklama}>
+  <section class="band band--foam hero">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow" lang="en">{t.ust}</p>
+        <h1 class="aul__ad">CarotOS <span>AUL</span></h1>
+        <p class="lede hero__lede">{t.giris}</p>
+
+        <div class="hero__actions">
+          {
+            AUL.yayinda ? (
+              <a class="btn btn--solid" href="#indir">
+                <span>{t.indir}</span>
+                <span class="hero__size">{boyut}</span>
+              </a>
+            ) : (
+              <a class="btn btn--solid" href={haber}>{t.haber}</a>
+            )
+          }
+          <a class="btn btn--ghost" href={AUL.kaynak} target="_blank" rel="noopener noreferrer">{t.kaynak}</a>
+        </div>
+        <p class="aul__durum">
+          <span class:list={["aul__nokta", { "aul__nokta--acik": AUL.yayinda }]} aria-hidden="true"></span>
+          {AUL.etiket} · {AUL.yayinda ? t.yayinda : t.durum}
+        </p>
+      </div>
+
+      <div class="hero__art">
+        <svg class="kart" viewBox="0 0 480 340" role="img" aria-label={t.cizim}>
+          <rect x="30" y="20" width="420" height="300" rx="20" fill="#0b2e52"></rect>
+          <rect x="37" y="27" width="406" height="286" rx="15" fill="none" stroke="#378ada" stroke-opacity=".35" stroke-width="1.5"></rect>
+
+          {/* Montaj delikleri */}
+          {[[56, 46], [424, 46], [56, 294], [424, 294]].map(([x, y]) => (
+            <circle cx={x} cy={y} r="8" fill="#f4f9fd" stroke="#a9cfea" stroke-width="3" />
+          ))}
+
+          {/* Yollar */}
+          <g class="yol" fill="none" stroke="#378ada" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M240 118 V84 H200 V66"></path>
+            <path d="M264 118 V92 H292 V66"></path>
+            <path d="M306 150 H344 V112 H388"></path>
+            <path d="M310 184 H388"></path>
+            <path d="M306 214 H350 V244 H388"></path>
+            <path d="M174 156 H138 V128 H112"></path>
+            <path d="M172 192 H112"></path>
+            <path d="M212 246 V270 H168 V286"></path>
+            <path d="M262 246 V286"></path>
+          </g>
+          <g class="yol yol--akis" fill="none" stroke="#a9dbc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="100" d="M388 112 H344 V150 H306"></path>
+            <path pathLength="100" d="M172 192 H112"></path>
+            <path pathLength="100" d="M262 246 V286"></path>
+          </g>
+
+          {/* İğneler */}
+          <rect x="142" y="32" width="184" height="30" rx="4" fill="#0a2440"></rect>
+          {igneler.map((p) => <circle cx={p.x} cy={p.y} r="3.1" fill="#e8c77a" />)}
+
+          {/* Bellek yongaları */}
+          <rect x="66" y="108" width="46" height="42" rx="5" fill="#14416f"></rect>
+          <rect x="66" y="172" width="46" height="42" rx="5" fill="#14416f"></rect>
+
+          {/* Bağlantı yuvaları: ağ, USB, USB; altta HDMI ve USB-C */}
+          <g fill="#deedf8" stroke="#a9cfea" stroke-width="2">
+            <rect x="388" y="88" width="74" height="48" rx="5"></rect>
+            <rect x="388" y="160" width="74" height="46" rx="5"></rect>
+            <rect x="388" y="222" width="74" height="46" rx="5"></rect>
+            <rect x="232" y="286" width="62" height="42" rx="5"></rect>
+            <rect x="148" y="290" width="40" height="38" rx="9"></rect>
+          </g>
+          <rect x="402" y="100" width="46" height="24" rx="3" fill="#0b2e52"></rect>
+          <rect x="400" y="177" width="50" height="12" rx="2" fill="#378ada"></rect>
+          <rect x="400" y="239" width="50" height="12" rx="2" fill="#0b2e52"></rect>
+
+          {/* İşlemci: kaplumbağa kabuğu */}
+          <rect x="172" y="118" width="136" height="128" rx="12" fill="#f4f9fd"></rect>
+          <g transform="translate(185 128) scale(.36)">
+            <g transform="translate(-186.960 -25.290)">
+              <g fill="#185FA5" stroke="#185FA5" stroke-width="5" stroke-linejoin="round">
+                <path d="M278.02 130.97 L226.66 109.32 L213.46 132.18 L257.89 165.83 Z"></path>
+                <path d="M401.98 130.97 L453.34 109.32 L466.54 132.18 L422.11 165.83 Z"></path>
+                <path d="M258.96 216.03 L222.39 243.29 L235.05 265.21 L276.94 247.17 Z"></path>
+                <path d="M421.04 216.03 L457.61 243.29 L444.95 265.21 L403.06 247.17 Z"></path>
+                <path d="M316 104 C 316 84, 320 66, 328 56 C 332.5 50.38, 347.5 50.38, 352 56 C 360 66, 364 84, 364 104 Z"></path>
+              </g>
+              <g fill="#378ADA" stroke="#378ADA" stroke-width="5" stroke-linejoin="round">
+                {[0, 60, 120, 180, 240, 300].map((a) => (
+                  <path d="M385.65 194 L366.29 227.53 L395.33 277.83 L443.73 194 Z" transform={`rotate(${a} 340 190)`} />
+                ))}
+              </g>
+              <path d="M378.70 190 L359.35 223.52 L320.65 223.52 L301.30 190 L320.65 156.48 L359.35 156.48 Z" fill="#185FA5"></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts">
+        {
+          t.sayilar.map((s) => (
+            <div class="facts__item">
+              <dt class="facts__num">{s.sayi}</dt>
+              <dd class="facts__label">{s.etiket}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <Wave from="#f4f9fd" to="#deedf8" />
+
+  <section class="band band--shallow">
+    <div class="wrap">
+      <p class="eyebrow">{o.ust}</p>
+      <h2 class="sec__title">{o.baslik}</h2>
+      <p class="lede sec__lede">{o.giris}</p>
+
+      <div class="grid grid--3 sec__grid">
+        <article class="card olc">
+          <h3>{o.kartlar.takilma.baslik}</h3>
+          <p class="olc__birim">{o.kartlar.takilma.birim}</p>
+          <dl class="olc__veri">
+            <div>
+              <dt>{o.once}</dt>
+              <dd><span class="cubuk cubuk--once"></span><b dir="ltr">≈ 1000 ms</b></dd>
+            </div>
+            <div>
+              <dt>{o.sonra}</dt>
+              <dd><span class="cubuk cubuk--sifir"></span><b dir="ltr">0 ms</b></dd>
+            </div>
+          </dl>
+          <p>{o.kartlar.takilma.metin}</p>
+        </article>
+
+        <article class="card olc">
+          <h3>{o.kartlar.ssd.baslik}</h3>
+          <p class="olc__birim">{o.kartlar.ssd.birim}</p>
+          <dl class="olc__veri">
+            {
+              [{ ad: o.once, n: 1 }, { ad: o.sonra, n: 4 }].map((s) => (
+                <div>
+                  <dt>{s.ad}</dt>
+                  <dd>
+                    <span class="deneme" aria-hidden="true">
+                      {[1, 2, 3, 4].map((i) => <i class:list={{ dolu: i <= s.n }} />)}
+                    </span>
+                    <b dir="ltr">{s.n} / 4</b>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>{o.kartlar.ssd.metin}</p>
+        </article>
+
+        <article class="card olc">
+          <h3>{o.kartlar.guc.baslik}</h3>
+          <p class="olc__birim">{o.kartlar.guc.birim}</p>
+          <dl class="olc__veri">
+            <div>
+              <dt>{o.once}</dt>
+              <dd><b class="olc__soz olc__soz--yok">{o.kartlar.guc.once}</b></dd>
+            </div>
+            <div>
+              <dt>{o.sonra}</dt>
+              <dd><b class="olc__soz">{o.kartlar.guc.sonra}</b></dd>
+            </div>
+          </dl>
+          <p>{o.kartlar.guc.metin}</p>
+        </article>
+      </div>
+
+      <p class="katki">
+        <span>{o.katki}</span>
+        {katkilar.map((k) => <a class="mono" href={k.url} target="_blank" rel="noopener noreferrer" dir="ltr">{k.no}</a>)}
+      </p>
+    </div>
+  </section>
+
+  <Wave from="#deedf8" to="#a9cfea" />
+
+  <section class="band band--tide">
+    <div class="wrap">
+      <p class="eyebrow aul__eyebrow">{t.secim.ust}</p>
+      <h2 class="sec__title">{t.secim.baslik}</h2>
+
+      <div class="kiyas" tabindex="0" role="region" aria-label={t.secim.baslik}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.secim.ozellik}</th>
+              <th scope="col">CarotOS</th>
+              <th scope="col">CarotOS AUL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              t.secim.satirlar.map(([ad, a, b]) => (
+                <tr>
+                  <th scope="row">{ad}</th>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))
+            }
+            <tr>
+              <th scope="row">{t.secim.surum}</th>
+              <td><a href={`${ana}#${DIL_BILGI[lang].indir}`}>{t.yayinda}</a></td>
+              <td>{AUL.yayinda ? <a href="#indir">{t.yayinda}</a> : t.durum}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="donanim__baslik">{t.secim.donanim}</h3>
+      <div class="grid grid--3">
+        {
+          t.secim.gruplar.map((g) => (
+            <div class={`donanim donanim--${g.tur}`}>
+              <h4>{g.ad}</h4>
+              <ul>{g.ogeler.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Wave from="#a9cfea" to="#185fa5" />
+
+  <section id="indir" class="band band--deep">
+    <div class="wrap">
+      <p class="eyebrow">{d.ust}</p>
+      <h2 class="sec__title">{d.baslik} {AUL.etiket}</h2>
+      <p class="lede sec__lede">{AUL.yayinda ? d.girisYayinda : d.giris}</p>
+
+      <div class="dl">
+        <article class:list={["dl__card", { "dl__card--bekle": !AUL.yayinda }]}>
+          <div class="dl__head">
+            <div>
+              <p class="dl__arch">Orange Pi 5</p>
+              <p class="dl__isa mono">arm64</p>
+            </div>
+            <span class:list={["dl__badge", { "dl__badge--bekle": !AUL.yayinda }]}>{AUL.yayinda ? t.yayinda : t.durum}</span>
+          </div>
+
+          {
+            AUL.yayinda ? (
+              <Fragment>
+                <ul class="dl__meta">
+                  <li><span>{d.dosya}</span><span class="mono">{AUL.dosya}</span></li>
+                  <li><span>{d.boyut}</span><span class="mono">{boyut}</span></li>
+                  <li><span>{d.masaustu}</span><span>IceWM</span></li>
+                  <li><span>{d.yayin}</span><span>{tarih}</span></li>
+                </ul>
+                <a class="btn btn--light dl__btn" href={AUL.url}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3v13m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{d.dugme}</span>
+                </a>
+                <div class="verify">
+                  <p class="verify__hash">
+                    <span class="verify__hash-label">SHA-256</span>
+                    <code>{AUL.sha256}</code>
+                  </p>
+                  <a class="verify__link" href={AUL.shaUrl}>{AUL.dosya}.sha256</a>
+                </div>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <div class="kalan">
+                  <p class="kalan__baslik">{d.adimBaslik}</p>
+                  <ul>{d.adimlar.map((a) => <li>{a}</li>)}</ul>
+                </div>
+                <a class="btn btn--light dl__btn" href={haber}>{t.haber}</a>
+                <p class="kalan__not">{d.bekle}</p>
+              </Fragment>
+            )
+          }
+        </article>
+
+        <div class="dl__yan">
+          <div class="req">
+            <p class="dl__soon-title">{d.gerekli}</p>
+            <ul class="req__list">
+              {d.gerekliler.map((g) => <li><span>{g.ad}</span><span>{g.deger}</span></li>)}
+            </ul>
+          </div>
+          <div class="dl__soon">
+            <p class="dl__soon-title">{d.bilinen}</p>
+            <ul class="sorun">{d.sorunlar.map((s) => <li>{s}</li>)}</ul>
+            <p class="dl__soon-foot">
+              <a href={`${AUL.kaynak}/issues`} target="_blank" rel="noopener noreferrer">{d.hata}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Wave from="#185fa5" to="#0b2e52" />
+</Base>
+
+<style>
+  .aul__ad {
+    font-size: clamp(2.7rem, 7vw, 5rem);
+  }
+  .aul__ad span {
+    color: var(--current);
+  }
+  .aul__durum {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .aul__nokta {
+    width: 9px;
+    height: 10px;
+    flex: none;
+    background: #d9a441;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .aul__nokta--acik {
+    background: var(--kelp-dark);
+  }
+  /* Gelgit bandında soluk etiket okunmuyor */
+  .aul__eyebrow {
+    color: var(--deep);
+  }
+
+  /* Japonca ve Çince: sitenin genel keep-all kuralı uzun cümleleri kırmıyor, dar kartlar taşıyordu */
+  :global(html:is(:lang(ja), :lang(zh))) :is(p, li, td, th, dd, dt, h2, h3, h4, span) {
+    word-break: normal;
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+  }
+  .grid > *,
+  .dl > * {
+    min-width: 0;
+  }
+
+  /* --- Kart çizimi --- */
+  .kart {
+    width: min(100%, 480px);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 22px 34px rgba(11, 46, 82, 0.24));
+  }
+  .yol--akis path {
+    stroke-dasharray: 16 84;
+    animation: akis 3.4s linear infinite;
+  }
+  .yol--akis path:nth-child(2) {
+    animation-delay: -1.2s;
+  }
+  .yol--akis path:nth-child(3) {
+    animation-delay: -2.3s;
+  }
+  @keyframes akis {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* --- Önce / sonra --- */
+  .olc {
+    display: grid;
+    align-content: start;
+  }
+  /* Üç sütunda başlık, birim, ölçüm ve metin satırları kartlar arasında hizalı */
+  @media (min-width: 1000px) {
+    .olc {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+  .olc .olc__birim {
+    font-size: 0.88rem;
+    margin: 0.5rem 0 0;
+  }
+  .olc__veri {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1.3rem 0 0.5rem;
+    padding: 1.1rem 0;
+    border-block: 1px solid rgba(24, 95, 165, 0.18);
+  }
+  .olc__veri > div {
+    display: grid;
+    grid-template-columns: 4.4rem 1fr;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .olc__veri dt {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .olc__veri dd {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+  .olc__veri b {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--deep);
+    white-space: nowrap;
+  }
+  .olc__veri b.olc__soz {
+    white-space: normal;
+    color: #2f7a5a;
+  }
+  .olc__veri b.olc__soz--yok {
+    color: var(--ink-soft);
+  }
+  .cubuk {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--current);
+    flex: 1;
+  }
+  .cubuk--sifir {
+    flex: none;
+    width: 3px;
+    background: var(--kelp-dark);
+  }
+  .deneme {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .deneme i {
+    width: 19px;
+    height: 21px;
+    background: rgba(24, 95, 165, 0.17);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .deneme i.dolu {
+    background: var(--deep);
+  }
+  .katki {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    color: var(--ink-soft);
+  }
+  .katki span {
+    flex-basis: 100%;
+  }
+
+  /* --- Karşılaştırma --- */
+  .kiyas {
+    margin-top: clamp(2rem, 4vw, 2.8rem);
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1.5px solid rgba(24, 95, 165, 0.22);
+    border-radius: var(--r-md);
+  }
+  .kiyas table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+  }
+  .kiyas :is(th, td) {
+    text-align: start;
+    vertical-align: top;
+    padding: 0.95rem 1.3rem;
+    border-bottom: 1px solid rgba(24, 95, 165, 0.15);
+  }
+  .kiyas tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .kiyas thead th {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    color: var(--deep);
+  }
+  .kiyas thead th:first-child {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .kiyas tbody th {
+    font-weight: 500;
+    color: var(--ink-soft);
+    width: 22%;
+  }
+  .kiyas :is(th, td):nth-child(3) {
+    background: rgba(24, 95, 165, 0.06);
+  }
+
+  /* Telefonda üç sütun da kaydırmadan görünsün */
+  @media (max-width: 600px) {
+    .kiyas table {
+      min-width: 0;
+      font-size: 0.88rem;
+    }
+    .kiyas :is(th, td) {
+      padding: 0.75rem 0.65rem;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+    .kiyas thead th {
+      font-size: 0.95rem;
+    }
+  }
+
+  /* --- Donanım --- */
+  .donanim__baslik {
+    margin: clamp(3rem, 6vw, 4.2rem) 0 1.5rem;
+  }
+  .donanim h4 {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .donanim ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .donanim li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+  }
+  .donanim li::before {
+    font-weight: 700;
+    width: 1.1em;
+    flex: none;
+    text-align: center;
+  }
+  .donanim--tamam li::before {
+    content: "✓";
+    color: #1f6a4a;
+  }
+  .donanim--bekliyor li::before {
+    content: "?";
+    color: var(--deep);
+  }
+  .donanim--yok li::before {
+    content: "×";
+    color: #8a2f2f;
+  }
+
+  /* --- İndirme, yayından önce --- */
+  .dl__card--bekle {
+    border-style: dashed;
+  }
+  .dl__badge--bekle {
+    background: transparent;
+    color: var(--on-dark);
+    border: 1px solid rgba(234, 244, 252, 0.5);
+  }
+  .kalan {
+    margin-top: 1.8rem;
+  }
+  .kalan__baslik {
+    font-weight: 600;
+    color: var(--on-dark);
+    margin-bottom: 0.8rem;
+  }
+  .kalan ul,
+  .sorun {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .kalan li,
+  .sorun li {
+    display: flex;
+    gap: 0.75rem;
+    color: var(--on-dark-soft);
+  }
+  .kalan li::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    flex: none;
+    margin-top: 0.32em;
+    border: 1.5px solid var(--kelp);
+    border-radius: 4px;
+  }
+  .sorun li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .sorun li::before {
+    content: "";
+    width: 7px;
+    height: 8px;
+    flex: none;
+    margin-top: 0.5em;
+    background: var(--kelp);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .kalan__not {
+    margin: 0.9rem 0 0;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  .dl__soon-foot a {
+    color: var(--kelp);
+  }
+
+  @media (max-width: 900px) {
+    .kart {
+      width: min(86%, 360px);
+    }
+  }
+</style>

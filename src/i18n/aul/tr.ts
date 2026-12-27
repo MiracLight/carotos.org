@@ -1,0 +1,103 @@
+/* CarotOS AUL sayfası: Türkçe. Biçimi bu dosya belirler, öteki diller buna uyar. */
+const tr = {
+  baslik: "CarotOS AUL | Orange Pi 5 için hafif CarotOS",
+  aciklama: "CarotOS'un ARM tek kart bilgisayarlar için hafif sürümü. Debian 13 ve IceWM ile Orange Pi 5'te çalışır.",
+  ust: "Debian 13 · IceWM · arm64",
+  giris: "CarotOS'un avuç içi kadar bir bilgisayara sığan hâli. ARM kartlar için hazırlanmış hafif sürüm, şimdilik Orange Pi 5'te çalışıyor.",
+  durum: "Hazırlanıyor",
+  yayinda: "Yayında",
+  haber: "Yayımlanınca haber al",
+  indir: "İndir",
+  kaynak: "Kaynak kod",
+  cizim: "Orange Pi 5 kartının çizimi; işlemcinin yerinde CarotOS kaplumbağası var",
+  sayilar: [
+    { sayi: "≈ 400 MB", etiket: "boşta bellek kullanımı (Hafif Mod)" },
+    { sayi: "8 GB", etiket: "denendiği kartın belleği" },
+    { sayi: "5", etiket: "kurulu güvenlik aracı, ötekiler Mağaza'da" },
+    { sayi: "GPL-3.0", etiket: "açık kaynak" },
+  ],
+  olcum: {
+    ust: "Kartta ölçüldü",
+    baslik: "Gerçek kartta çıkan üç sorunu çözdük",
+    giris: "Sonuçlar sanal makineden değil, Orange Pi 5'in kendisinden.",
+    once: "Önce",
+    sonra: "Sonra",
+    kartlar: {
+      takilma: {
+        baslik: "Pencereler artık takılmıyor",
+        birim: "Pencere sürüklerken en uzun bekleme",
+        metin: "Ekran sürücüsü, bu kartın ihtiyaç duymadığı bir beklemeyi her karede yapıyordu. Yazdığımız çekirdek yaması bu beklemeyi kaldırdı.",
+      },
+      ssd: {
+        baslik: "SSD'den her denemede açıldı",
+        birim: "USB 3.0 portundan başarılı açılış, 4 denemede",
+        metin: "Güvenilir açılış için hızdan vazgeçtik: okuma 322 MB/s'den 204 MB/s'ye indi. Tek bir SATA-USB çeviriciyle denendi.",
+      },
+      guc: {
+        baslik: "Ayar dosyası okunamasa da açılıyor",
+        birim: "Açılış ayar dosyası kaldırılarak denendi",
+        metin: "Ani güç kesintisi bu dosyayı bozabiliyor ve kart açılmıyordu. Artık sistem, açıldığı bölümü kendisi buluyor.",
+        once: "Açılmıyor",
+        sonra: "Masaüstü geldi",
+      },
+    },
+    katki: "Takılma ve güç kesintisi düzeltmelerini Armbian'a gönderdik. İkisi de onaylandı, birleştirilmesi bekleniyor:",
+  },
+  secim: {
+    ust: "Hangisi?",
+    baslik: "Bilgisayarına CarotOS, kartına AUL",
+    ozellik: "Özellik",
+    satirlar: [
+      ["Cihaz", "64 bit bilgisayar (amd64)", "Orange Pi 5 (arm64)"],
+      ["Masaüstü", "XFCE", "IceWM"],
+      ["Boşta bellek", "≈ 550 MB", "≈ 400 MB"],
+      ["Kurulu araçlar", "On güvenlik aracı", "nmap, tcpdump, ufw, nikto, ClamAV; ötekiler Mağaza'dan kurulur"],
+    ],
+    surum: "Sürüm",
+    donanim: "Orange Pi 5'te ne çalışıyor?",
+    gruplar: [
+      { tur: "tamam", ad: "Kartta doğrulandı", ogeler: ["HDMI görüntü", "Ethernet (1 Gb/s)", "USB 2.0 ve USB 3.0", "Yandaki USB portu"] },
+      { tur: "bekliyor", ad: "Henüz doğrulanmadı", ogeler: ["USB Wi-Fi adaptörü", "Bluetooth", "Ses", "microSD'den açılış"] },
+      { tur: "yok", ad: "Desteklenmiyor", ogeler: ["Orange Pi 5B, 5 Plus ve 5 Pro", "Öteki ARM kartlar"] },
+    ],
+  },
+  dl: {
+    ust: "İndirme",
+    baslik: "CarotOS AUL",
+    giris: "İmaj, gerçek kartta baştan sona denenmeden yayımlanmayacak. İndirme bağlantısı ve kurulum adımları burada açılacak.",
+    girisYayinda: "İmajı USB belleğe ya da SSD'ye yazın. İndirdikten sonra SHA-256 değerini karşılaştırın.",
+    kart: "Kart",
+    dosya: "Dosya",
+    boyut: "Boyut",
+    yayin: "Yayın",
+    birim: "GB",
+    masaustu: "Masaüstü",
+    bekle: "Henüz yayımlanmadı",
+    dugme: "İmajı indir",
+    adimBaslik: "Yayından önce kalanlar",
+    adimlar: ["Son imajın kartta baştan sona denenmesi", "Yamalarla birlikte güncel kaynak kodun yüklenmesi", "Yeni başlayanlar için kurulum yönergesi"],
+    gerekli: "Gerekenler",
+    gerekliler: [
+      { ad: "Kart", deger: "Orange Pi 5" },
+      { ad: "Güç", deger: "En az 5 V, 4 A" },
+      { ad: "Depolama", deger: "USB bellek ya da USB SSD" },
+      { ad: "Önyükleyici", deger: "SPI bellekte U-Boot" },
+    ],
+    bilinen: "Bilmeniz gerekenler",
+    sorunlar: [
+      "Yalnız 8 GB bellekli Orange Pi 5'te denendi.",
+      "Güç zayıfsa USB diskler kopabilir.",
+      "Bazı SATA-USB çeviriciler açılışta sorun çıkarabilir.",
+      "Çekirdek 6.18.56'ya sabit; daha yenisi HDMI'yi bozduğu için güncellenmez.",
+      "Parolalar ilk açılışta belirlenir. Kurulum bitene kadar kartı güvenmediğiniz bir ağa bağlamayın.",
+    ],
+    hata: "Hata bildir",
+  },
+  anaKart: {
+    not: "Orange Pi 5 için hafif sürüm (ARM Ultra Light). IceWM ile çalışır, boşta yaklaşık 400 MB bellek kullanır.",
+    baglanti: "AUL sayfasına git",
+  },
+};
+
+export default tr;
+export type AulMetin = typeof tr;

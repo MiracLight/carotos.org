@@ -1,0 +1,33 @@
+---
+/** Ana sayfadaki "Planlanan projeler" bölümünde CarotOS AUL kartı. */
+import { DIL_BILGI, type Dil } from "../i18n/diller";
+import { aulMetin } from "../i18n/aul";
+import { AUL } from "../i18n/aul/surum";
+
+interface Props {
+  lang: Dil;
+}
+const { lang } = Astro.props;
+const t = aulMetin(lang);
+---
+
+<article class="soon">
+  <div>
+    <p class="soon__arch">CarotOS AUL</p>
+    <p class="soon__isa mono">arm64 · Orange Pi 5</p>
+  </div>
+  <p class="soon__note">{t.anaKart.not}</p>
+  <span class="soon__tag">{AUL.yayinda ? t.yayinda : t.durum}</span>
+  <p class="soon__git"><a href={DIL_BILGI[lang].aul}>{t.anaKart.baglanti}</a></p>
+</article>
+
+<style>
+  .soon__git {
+    margin: 1rem 0 0;
+    font-size: 0.92rem;
+  }
+  .soon__git a {
+    color: var(--kelp);
+    text-decoration-color: rgba(169, 219, 196, 0.4);
+  }
+</style>

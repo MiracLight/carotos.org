@@ -16,32 +16,42 @@ const tr = {
     { sayi: "5", etiket: "kurulu güvenlik aracı, ötekiler Mağaza'da" },
     { sayi: "GPL-3.0", etiket: "açık kaynak" },
   ],
-  olcum: {
-    ust: "Kartta ölçüldü",
-    baslik: "Gerçek kartta çıkan üç sorunu çözdük",
-    giris: "Sonuçlar sanal makineden değil, Orange Pi 5'in kendisinden.",
-    once: "Önce",
-    sonra: "Sonra",
-    kartlar: {
-      takilma: {
-        baslik: "Pencereler artık takılmıyor",
-        birim: "Pencere sürüklerken en uzun bekleme",
-        metin: "Ekran sürücüsü, bu kartın ihtiyaç duymadığı bir beklemeyi her karede yapıyordu. Yazdığımız çekirdek yaması bu beklemeyi kaldırdı.",
+  icerik: {
+    ust: "İçinde ne var?",
+    baslik: "CarotOS uygulamaları, karta göre uyarlandı",
+    giris: "AUL az hizmetle, Hafif Mod'da açılır. Daha fazlasını isterseniz Konfor Modu'na geçebilirsiniz.",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Carot Merkezi",
+        metin: "CarotOS uygulamalarının hepsini tek pencereden açarsınız."
       },
-      ssd: {
-        baslik: "SSD'den her denemede açıldı",
-        birim: "USB 3.0 portundan başarılı açılış, 4 denemede",
-        metin: "Güvenilir açılış için hızdan vazgeçtik: okuma 322 MB/s'den 204 MB/s'ye indi. Tek bir SATA-USB çeviriciyle denendi.",
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "Güvenlik Paneli",
+        metin: "Güvenlik araçlarını form doldurarak kullanırsınız. Çalışan komutu da görürsünüz."
       },
-      guc: {
-        baslik: "Ayar dosyası okunamasa da açılıyor",
-        birim: "Açılış ayar dosyası kaldırılarak denendi",
-        metin: "Ani güç kesintisi bu dosyayı bozabiliyor ve kart açılmıyordu. Artık sistem, açıldığı bölümü kendisi buluyor.",
-        once: "Açılmıyor",
-        sonra: "Masaüstü geldi",
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "Gerçek araçlarla, kendi kartınızdaki sahte hedeflerde alıştırma yaparsınız."
       },
-    },
-    katki: "Takılma ve güç kesintisi düzeltmelerini Armbian'a gönderdik. İkisi de onaylandı, birleştirilmesi bekleniyor:",
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "CarotOS Mağaza",
+        metin: "Kurulu gelmeyen güvenlik araçlarını ve öteki uygulamaları buradan kurarsınız."
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "Karşılama Sihirbazı",
+        metin: "İlk açılışta sistemi tanıtır. Dili ve temayı da buradan seçersiniz."
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "Sistem Sağlığı",
+        metin: "Sistemin güvenlik ayarlarını denetler, sonucu puan olarak gösterir."
+      }
+    ]
   },
   secim: {
     ust: "Hangisi?",

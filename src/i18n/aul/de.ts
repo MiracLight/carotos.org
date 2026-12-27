@@ -30,32 +30,42 @@ const de: AulMetin = {
       etiket: "Open Source"
     }
   ],
-  olcum: {
-    ust: "Auf dem Board gemessen",
-    baslik: "Drei Probleme auf dem echten Board gelöst",
-    giris: "Die Ergebnisse stammen von einem echten Orange Pi 5, nicht aus einer virtuellen Maschine.",
-    once: "Vorher",
-    sonra: "Nachher",
-    kartlar: {
-      takilma: {
-        baslik: "Fenster ruckeln nicht mehr",
-        birim: "Längste Wartezeit beim Verschieben eines Fensters",
-        metin: "Der Grafiktreiber wartete bei jedem Bild, obwohl dieses Board das nicht braucht. Unser Kernel-Patch entfernt diese Wartezeit."
+  icerik: {
+    ust: "Was ist dabei?",
+    baslik: "CarotOS-Anwendungen, an das Board angepasst",
+    giris: "AUL startet im Light-Modus mit wenigen Diensten. Wenn Sie mehr möchten, wechseln Sie in den Komfortmodus.",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Carot-Zentrale",
+        metin: "Öffnen Sie alle CarotOS-Anwendungen aus einem Fenster."
       },
-      ssd: {
-        baslik: "Start von der SSD bei jedem Versuch",
-        birim: "Erfolgreiche Starts über USB 3.0, von 4 Versuchen",
-        metin: "Für einen zuverlässigen Start haben wir auf Tempo verzichtet: Die Leserate sank von 322 MB/s auf 204 MB/s. Getestet mit nur einem SATA-USB-Adapter."
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "Sicherheitspanel",
+        metin: "Bedienen Sie Sicherheitstools über ein Formular. Den ausgeführten Befehl sehen Sie ebenfalls."
       },
-      guc: {
-        baslik: "Startet auch bei unlesbarer Konfigurationsdatei",
-        birim: "Getestet, indem die Startkonfiguration entfernt wurde",
-        metin: "Ein plötzlicher Stromausfall konnte diese Datei beschädigen, und das Board startete nicht mehr. Jetzt findet das System selbst die Partition, von der es gestartet ist.",
-        once: "Startet nicht",
-        sonra: "Desktop erscheint"
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "Üben Sie mit echten Tools an simulierten Zielen auf Ihrem eigenen Board."
+      },
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "CarotOS Store",
+        metin: "Installieren Sie weitere Anwendungen und nicht vorinstallierte Sicherheitstools."
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "Willkommensassistent",
+        metin: "Stellt beim ersten Start das System vor. Hier wählen Sie auch Sprache und Design."
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "Systemzustand",
+        metin: "Prüft die Sicherheitseinstellungen des Systems und zeigt das Ergebnis als Punktzahl."
       }
-    },
-    katki: "Die Korrekturen für das Ruckeln und den Stromausfall haben wir an Armbian geschickt. Beide sind genehmigt und warten auf die Übernahme:"
+    ]
   },
   secim: {
     ust: "Welche Version?",

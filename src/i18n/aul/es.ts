@@ -30,32 +30,42 @@ const es: AulMetin = {
       etiket: "código abierto"
     }
   ],
-  olcum: {
-    ust: "Medido en la placa",
-    baslik: "Tres problemas resueltos en una placa real",
-    giris: "Estos resultados son de una Orange Pi 5 real, no de una máquina virtual.",
-    once: "Antes",
-    sonra: "Después",
-    kartlar: {
-      takilma: {
-        baslik: "Las ventanas ya no se atascan",
-        birim: "Espera más larga al arrastrar una ventana",
-        metin: "El controlador de pantalla esperaba en cada fotograma, aunque esta placa no lo necesita. Nuestro parche del kernel elimina esa espera."
+  icerik: {
+    ust: "¿Qué incluye?",
+    baslik: "Las aplicaciones de CarotOS, adaptadas a la placa",
+    giris: "AUL arranca en modo ligero, con pocos servicios. Si quieres más, cambia al modo confort.",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Centro Carot",
+        metin: "Abre todas las aplicaciones de CarotOS desde una sola ventana."
       },
-      ssd: {
-        baslik: "Arrancó desde el SSD en todos los intentos",
-        birim: "Arranques correctos por USB 3.0, de 4 intentos",
-        metin: "Renunciamos a velocidad por un arranque fiable: la lectura bajó de 322 a 204 MB/s. Probado con un solo adaptador SATA-USB."
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "Panel de seguridad",
+        metin: "Usa las herramientas de seguridad rellenando un formulario. También verás el comando que se ejecuta."
       },
-      guc: {
-        baslik: "Arranca aunque no se pueda leer el archivo de ajustes",
-        birim: "Probado quitando el archivo de ajustes de arranque",
-        metin: "Un corte de luz podía dañar este archivo e impedir el arranque. Ahora el sistema encuentra por sí mismo la partición desde la que arrancó.",
-        once: "No arranca",
-        sonra: "Aparece el escritorio"
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "Practica con herramientas reales sobre objetivos simulados en tu propia placa."
+      },
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "Tienda de CarotOS",
+        metin: "Instala otras aplicaciones y las herramientas de seguridad que no vienen incluidas."
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "Asistente de bienvenida",
+        metin: "Presenta el sistema en el primer arranque. Aquí también eliges el idioma y el tema."
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "Salud del sistema",
+        metin: "Revisa los ajustes de seguridad del sistema y muestra el resultado con una puntuación."
       }
-    },
-    katki: "Enviamos a Armbian las correcciones de los atascos y del corte de luz. Ambas están aprobadas y pendientes de integrarse:"
+    ]
   },
   secim: {
     ust: "¿Cuál elegir?",

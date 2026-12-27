@@ -30,32 +30,42 @@ const zh: AulMetin = {
       etiket: "开源"
     }
   ],
-  olcum: {
-    ust: "开发板实测",
-    baslik: "在真实开发板上解决了三个问题",
-    giris: "以下结果来自真实的 Orange Pi 5，而不是虚拟机。",
-    once: "之前",
-    sonra: "之后",
-    kartlar: {
-      takilma: {
-        baslik: "拖动窗口不再卡顿",
-        birim: "拖动窗口时的最长等待",
-        metin: "显示驱动在每一帧都会等待，而这块开发板并不需要。我们编写的内核补丁去掉了这段等待。"
+  icerik: {
+    ust: "包含哪些内容？",
+    baslik: "为开发板适配的 CarotOS 应用",
+    giris: "AUL 默认以轻量模式启动，只运行少量服务。需要更多功能时，可以切换到舒适模式。",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Carot 中心",
+        metin: "在一个窗口中打开所有 CarotOS 应用。"
       },
-      ssd: {
-        baslik: "每次都能从 SSD 启动",
-        birim: "通过 USB 3.0 接口成功启动的次数（共 4 次）",
-        metin: "为了可靠启动，我们牺牲了速度：读取速度从 322 MB/s 降到 204 MB/s。仅用一款 SATA 转 USB 转接器测试过。"
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "安全面板",
+        metin: "填写表单即可使用安全工具，同时可以看到实际执行的命令。"
       },
-      guc: {
-        baslik: "配置文件无法读取也能启动",
-        birim: "测试方法：移除启动配置文件",
-        metin: "突然断电可能损坏该文件，导致开发板无法启动。现在系统会自行找到启动时所在的分区。",
-        once: "无法启动",
-        sonra: "进入桌面"
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "使用真实工具，在自己开发板上的模拟目标中练习。"
+      },
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "CarotOS 商店",
+        metin: "安装未预装的安全工具和其他应用。"
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "欢迎向导",
+        metin: "首次启动时介绍系统，也可以在这里选择语言和主题。"
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "系统健康",
+        metin: "检查系统的安全设置，并以分数显示结果。"
       }
-    },
-    katki: "我们已将卡顿和断电问题的修复提交给 Armbian。两项均已获批准，等待合并："
+    ]
   },
   secim: {
     ust: "选哪个？",

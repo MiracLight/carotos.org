@@ -30,32 +30,42 @@ const fr: AulMetin = {
       etiket: "open source"
     }
   ],
-  olcum: {
-    ust: "Mesuré sur la carte",
-    baslik: "Trois problèmes résolus sur une vraie carte",
-    giris: "Ces résultats viennent d’un véritable Orange Pi 5, pas d’une machine virtuelle.",
-    once: "Avant",
-    sonra: "Après",
-    kartlar: {
-      takilma: {
-        baslik: "Les fenêtres ne saccadent plus",
-        birim: "Attente la plus longue en déplaçant une fenêtre",
-        metin: "Le pilote d’affichage attendait à chaque image, alors que cette carte n’en a pas besoin. Notre correctif du noyau supprime cette attente."
+  icerik: {
+    ust: "Que contient-il ?",
+    baslik: "Les applications CarotOS, adaptées à la carte",
+    giris: "AUL démarre en mode léger, avec peu de services. Passez au mode confort si vous en voulez plus.",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Centre Carot",
+        metin: "Ouvrez toutes les applications CarotOS depuis une seule fenêtre."
       },
-      ssd: {
-        baslik: "Démarrage depuis le SSD à chaque essai",
-        birim: "Démarrages réussis sur le port USB 3.0, sur 4 essais",
-        metin: "Nous avons sacrifié la vitesse pour un démarrage fiable : la lecture est passée de 322 à 204 Mo/s. Testé avec un seul adaptateur SATA-USB."
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "Panneau de sécurité",
+        metin: "Utilisez les outils de sécurité en remplissant un formulaire. La commande exécutée reste visible."
       },
-      guc: {
-        baslik: "Démarre même si le fichier de configuration est illisible",
-        birim: "Testé en retirant le fichier de configuration du démarrage",
-        metin: "Une coupure de courant pouvait endommager ce fichier et empêcher le démarrage. Le système retrouve désormais lui-même la partition d’où il a démarré.",
-        once: "Ne démarre pas",
-        sonra: "Le bureau s’affiche"
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "Entraînez-vous avec de vrais outils sur des cibles fictives, sur votre propre carte."
+      },
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "Boutique CarotOS",
+        metin: "Installez d’autres applications et les outils de sécurité qui ne sont pas fournis d’origine."
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "Assistant de bienvenue",
+        metin: "Présente le système au premier démarrage. Vous y choisissez aussi la langue et le thème."
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "Santé du système",
+        metin: "Vérifie les réglages de sécurité du système et affiche le résultat sous forme de note."
       }
-    },
-    katki: "Nous avons envoyé à Armbian les correctifs des saccades et de la coupure de courant. Les deux sont approuvés et attendent d’être intégrés :"
+    ]
   },
   secim: {
     ust: "Laquelle ?",

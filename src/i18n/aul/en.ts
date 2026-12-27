@@ -18,32 +18,42 @@ const en: AulMetin = {
     { sayi: "5", etiket: "security tools installed, more in the Store" },
     { sayi: "GPL-3.0", etiket: "open source" },
   ],
-  olcum: {
-    ust: "Measured on the board",
-    baslik: "Three problems from the real board, solved",
-    giris: "These results come from an actual Orange Pi 5, not a virtual machine.",
-    once: "Before",
-    sonra: "After",
-    kartlar: {
-      takilma: {
-        baslik: "Windows no longer stutter",
-        birim: "Longest wait while dragging a window",
-        metin: "The display driver waited on every frame, although this board does not need it. Our kernel patch removes that wait.",
+  icerik: {
+    ust: "What's inside?",
+    baslik: "CarotOS apps, adapted for the board",
+    giris: "AUL starts in Light Mode with only a few services. Switch to Comfort Mode when you want more.",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Carot Center",
+        metin: "Open every CarotOS app from a single window."
       },
-      ssd: {
-        baslik: "Booted from SSD on every try",
-        birim: "Successful boots from the USB 3.0 port, out of 4",
-        metin: "We gave up speed for a reliable boot: reads dropped from 322 MB/s to 204 MB/s. Tested with a single SATA-to-USB adapter.",
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "Security Panel",
+        metin: "Use security tools by filling in a form. You also see the command that runs."
       },
-      guc: {
-        baslik: "Boots even if the settings file is unreadable",
-        birim: "Tested by removing the boot settings file",
-        metin: "A sudden power cut could damage this file and stop the board from booting. The system now finds the partition it started from.",
-        once: "Does not boot",
-        sonra: "Desktop loads",
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "Practise with real tools on mock targets that run on your own board."
       },
-    },
-    katki: "We sent the stutter and power-cut fixes to Armbian. Both are approved and waiting to be merged:",
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "CarotOS Store",
+        metin: "Install other apps and the security tools that aren't preinstalled."
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "Welcome Wizard",
+        metin: "Introduces the system on first start. You also choose the language and theme here."
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "System Health",
+        metin: "Checks the system's security settings and shows the result as a score."
+      }
+    ]
   },
   secim: {
     ust: "Which one?",

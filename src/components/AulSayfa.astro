@@ -16,7 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = aulMetin(lang);
-const o = t.olcum;
+const o = t.icerik;
 const d = t.dl;
 
 const ana = DIL_BILGI[lang].ana;
@@ -28,11 +28,6 @@ const boyut = AUL.bayt
 const tarih = AUL.tarih
   ? new Date(`${AUL.tarih}T00:00:00Z`).toLocaleDateString(yerel, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
   : "";
-
-const katkilar = [
-  { no: "armbian/build#12124", url: "https://github.com/armbian/build/pull/12124" },
-  { no: "armbian/build#12127", url: "https://github.com/armbian/build/pull/12127" },
-];
 
 /* Genel amaçlı giriş-çıkış iğneleri: 13 x 2 */
 const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, y: 40 + Math.floor(i / 13) * 13 }));
@@ -159,64 +154,16 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
       <p class="lede sec__lede">{o.giris}</p>
 
       <div class="grid grid--3 sec__grid">
-        <article class="card olc">
-          <h3>{o.kartlar.takilma.baslik}</h3>
-          <p class="olc__birim">{o.kartlar.takilma.birim}</p>
-          <dl class="olc__veri">
-            <div>
-              <dt>{o.once}</dt>
-              <dd><span class="cubuk cubuk--once"></span><b dir="ltr">≈ 1000 ms</b></dd>
-            </div>
-            <div>
-              <dt>{o.sonra}</dt>
-              <dd><span class="cubuk cubuk--sifir"></span><b dir="ltr">0 ms</b></dd>
-            </div>
-          </dl>
-          <p>{o.kartlar.takilma.metin}</p>
-        </article>
-
-        <article class="card olc">
-          <h3>{o.kartlar.ssd.baslik}</h3>
-          <p class="olc__birim">{o.kartlar.ssd.birim}</p>
-          <dl class="olc__veri">
-            {
-              [{ ad: o.once, n: 1 }, { ad: o.sonra, n: 4 }].map((s) => (
-                <div>
-                  <dt>{s.ad}</dt>
-                  <dd>
-                    <span class="deneme" aria-hidden="true">
-                      {[1, 2, 3, 4].map((i) => <i class:list={{ dolu: i <= s.n }} />)}
-                    </span>
-                    <b dir="ltr">{s.n} / 4</b>
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p>{o.kartlar.ssd.metin}</p>
-        </article>
-
-        <article class="card olc">
-          <h3>{o.kartlar.guc.baslik}</h3>
-          <p class="olc__birim">{o.kartlar.guc.birim}</p>
-          <dl class="olc__veri">
-            <div>
-              <dt>{o.once}</dt>
-              <dd><b class="olc__soz olc__soz--yok">{o.kartlar.guc.once}</b></dd>
-            </div>
-            <div>
-              <dt>{o.sonra}</dt>
-              <dd><b class="olc__soz">{o.kartlar.guc.sonra}</b></dd>
-            </div>
-          </dl>
-          <p>{o.kartlar.guc.metin}</p>
-        </article>
+        {
+          o.kartlar.map((k) => (
+            <article class="card uyg">
+              <img src={k.ikon} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <h3>{k.baslik}</h3>
+              <p>{k.metin}</p>
+            </article>
+          ))
+        }
       </div>
-
-      <p class="katki">
-        <span>{o.katki}</span>
-        {katkilar.map((k) => <a class="mono" href={k.url} target="_blank" rel="noopener noreferrer" dir="ltr">{k.no}</a>)}
-      </p>
     </div>
   </section>
 
@@ -375,12 +322,6 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
     color: var(--deep);
   }
 
-  /* Japonca ve Çince: sitenin genel keep-all kuralı uzun cümleleri kırmıyor, dar kartlar taşıyordu */
-  :global(html:is(:lang(ja), :lang(zh))) :is(p, li, td, th, dd, dt, h2, h3, h4, span) {
-    word-break: normal;
-    word-break: auto-phrase;
-    overflow-wrap: anywhere;
-  }
   .grid > *,
   .dl > * {
     min-width: 0;
@@ -412,93 +353,14 @@ const igneler = Array.from({ length: 26 }, (_, i) => ({ x: 150 + (i % 13) * 14, 
     }
   }
 
-  /* --- Önce / sonra --- */
-  .olc {
-    display: grid;
-    align-content: start;
-  }
-  /* Üç sütunda başlık, birim, ölçüm ve metin satırları kartlar arasında hizalı */
-  @media (min-width: 1000px) {
-    .olc {
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-  }
-  .olc .olc__birim {
-    font-size: 0.88rem;
-    margin: 0.5rem 0 0;
-  }
-  .olc__veri {
-    display: grid;
-    gap: 0.7rem;
-    margin: 1.3rem 0 0.5rem;
-    padding: 1.1rem 0;
-    border-block: 1px solid rgba(24, 95, 165, 0.18);
-  }
-  .olc__veri > div {
-    display: grid;
-    grid-template-columns: 4.4rem 1fr;
-    align-items: center;
-    gap: 0.7rem;
-  }
-  .olc__veri dt {
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-  }
-  .olc__veri dd {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-  }
-  .olc__veri b {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    color: var(--deep);
-    white-space: nowrap;
-  }
-  .olc__veri b.olc__soz {
-    white-space: normal;
-    color: #2f7a5a;
-  }
-  .olc__veri b.olc__soz--yok {
-    color: var(--ink-soft);
-  }
-  .cubuk {
-    height: 12px;
-    border-radius: 6px;
-    background: var(--current);
-    flex: 1;
-  }
-  .cubuk--sifir {
-    flex: none;
-    width: 3px;
-    background: var(--kelp-dark);
-  }
-  .deneme {
-    display: inline-flex;
-    gap: 6px;
-  }
-  .deneme i {
-    width: 19px;
-    height: 21px;
-    background: rgba(24, 95, 165, 0.17);
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-  .deneme i.dolu {
-    background: var(--deep);
-  }
-  .katki {
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.1rem;
-    color: var(--ink-soft);
-  }
-  .katki span {
-    flex-basis: 100%;
+  /* --- Uygulamalar --- */
+  .uyg img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.1rem;
+    border-radius: 11px;
+    object-fit: contain;
   }
 
   /* --- Karşılaştırma --- */

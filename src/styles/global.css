@@ -133,6 +133,9 @@ h3 {
 :lang(ja),
 :lang(zh) {
   word-break: keep-all;
+  word-break: auto-phrase;
+  /* keep-all uzun cümleyi hiç kırmaz; kutuya sığmıyorsa yine de kırılsın (sayfa taşıyordu) */
+  overflow-wrap: anywhere;
   line-break: strict;
 }
 

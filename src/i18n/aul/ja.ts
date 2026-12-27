@@ -30,32 +30,42 @@ const ja: AulMetin = {
       etiket: "オープンソース"
     }
   ],
-  olcum: {
-    ust: "ボードで測定",
-    baslik: "実機で見つかった 3 つの問題を解決",
-    giris: "仮想マシンではなく、実際の Orange Pi 5 で得た結果です。",
-    once: "修正前",
-    sonra: "修正後",
-    kartlar: {
-      takilma: {
-        baslik: "ウィンドウがカクつかない",
-        birim: "ウィンドウをドラッグしたときの最長の待ち時間",
-        metin: "このボードには不要な待機を、ディスプレイドライバーが毎フレーム行っていました。カーネルパッチを作成し、この待機をなくしました。"
+  icerik: {
+    ust: "何が入っている？",
+    baslik: "ボード向けに調整した CarotOS アプリ",
+    giris: "AUL は、サービスを抑えた軽量モードで起動します。機能を増やしたいときは、コンフォートモードに切り替えられます。",
+    kartlar: [
+      {
+        ikon: "/carotos-amblem.svg",
+        baslik: "Carot センター",
+        metin: "すべての CarotOS アプリを 1 つのウィンドウから開けます。"
       },
-      ssd: {
-        baslik: "SSD から毎回起動",
-        birim: "USB 3.0 ポートからの起動成功回数（4 回中）",
-        metin: "確実な起動のために速度を犠牲にしました。読み込みは 322 MB/s から 204 MB/s に下がっています。テストした SATA-USB アダプターは 1 種類です。"
+      {
+        ikon: "/ikonlar/ikon-guvenlik-paneli.webp",
+        baslik: "セキュリティパネル",
+        metin: "フォームに入力してセキュリティツールを使えます。実行されるコマンドも確認できます。"
       },
-      guc: {
-        baslik: "設定ファイルが読めなくても起動",
-        birim: "起動設定ファイルを取り除いてテスト",
-        metin: "突然の電源断でこのファイルが壊れ、起動できなくなることがありました。今は、起動元のパーティションをシステムが自分で見つけます。",
-        once: "起動しない",
-        sonra: "デスクトップを表示"
+      {
+        ikon: "/ikonlar/ikon-poligon-ogrenci.webp",
+        baslik: "CarotOS Poligon",
+        metin: "自分のボード上で動く模擬ターゲットを相手に、本物のツールで練習できます。"
+      },
+      {
+        ikon: "/ikonlar/ikon-magaza.webp",
+        baslik: "CarotOSストア",
+        metin: "標準搭載されていないセキュリティツールやほかのアプリをインストールできます。"
+      },
+      {
+        ikon: "/ikonlar/ikon-karsilama.webp",
+        baslik: "ウェルカムウィザード",
+        metin: "初回起動時にシステムを紹介します。言語とテーマもここで選べます。"
+      },
+      {
+        ikon: "/ikonlar/ikon-sistem-sagligi.webp",
+        baslik: "システムヘルス",
+        metin: "システムのセキュリティ設定を点検し、結果をスコアで表示します。"
       }
-    },
-    katki: "カクつきと電源断の修正を Armbian に送りました。どちらも承認済みで、マージ待ちです。"
+    ]
   },
   secim: {
     ust: "どちらを選ぶ？",
